@@ -12,3 +12,13 @@
     top: 0;
     right: 0;
 }
+
+.Title {
+    font-size: 1.2rem;
+    font-weight: 650;
+}
+
+.Subtitle {
+    font-size: 1.1rem;
+    font-weight: 500;
+}

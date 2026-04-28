@@ -1,5 +1,5 @@
 import './App.module.css';
-import { LiquidityContainer } from '../containers/liquidity/LiquidityContainer.jsx';
+import { Liquidity } from '../containers/liquidity/Liquidity.jsx';
 import { ApiKeyInput } from '../containers/settings/ApiKeyInput.jsx';
 import { useMemo, useState } from 'react';
 import { CircleConnector } from '../connectors/circle.js';
@@ -18,7 +18,7 @@ export const App = () => {
   return (<>
     <main className="container">
       <ApiKeyInput onKeySet={setApiKey} currentValue={circleApiKey}/>
-      <LiquidityContainer circleConnector={circleConnector}/>
+      <Liquidity circleConnector={circleConnector}/>
     </main>
   </>);
 };

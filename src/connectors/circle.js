@@ -40,6 +40,21 @@ export class CircleConnector {
   };
 
   /**
+   * https://developers.circle.com/api-reference/circle-mint/account/list-business-wire-accounts
+   * @returns {Promise<void>}
+   */
+  getBankAccounts = async () => {
+    const res = await this.makeRequest({
+      endpoint: '/v1/businessAccount/banks/wires',
+      method: 'GET'
+    });
+
+    console.log('Fetched wire bank accounts', res);
+
+    return res;
+  };
+
+  /**
    * https://developers.circle.com/api-reference/circle-mint/account/create-business-wire-account
    * @returns {Promise<void>}
    */
@@ -71,7 +86,7 @@ export class CircleConnector {
       }
     });
 
-    console.log('Linked bank account', res);
+    console.log('Created wire bank account', res);
 
     return res;
   };
@@ -166,7 +181,7 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/circle-mint/account/list-business-deposits
    * @returns {Promise<void>}
    */
-  listDeposits = async () => {
+  getDeposits = async () => {
     const res = this.makeRequest({
       endpoint: '/v1/businessAccount/deposits',
       method: 'GET'
