@@ -1,0 +1,26 @@
+import './App.module.css';
+import { LiquidityContainer } from '../containers/liquidity/LiquidityContainer.jsx';
+import { ApiKeyInput } from '../containers/settings/ApiKeyInput.jsx';
+import { useMemo, useState } from 'react';
+import { CircleConnector } from '../connectors/circle.js';
+
+export const App = () => {
+  const [circleApiKey, setCircleApiKey] = useState(import.meta.env.VITE_CIRCLE_API_KEY);
+  const circleConnector = useMemo(() => {
+    return new CircleConnector(circleApiKey);
+  }, [circleApiKey]);
+
+  const setApiKey = (apiKey) => {
+    setCircleApiKey(apiKey);
+  };
+
+
+  return (<>
+    <main className="container">
+      <ApiKeyInput onKeySet={setApiKey} currentValue={circleApiKey}/>
+      <LiquidityContainer circleConnector={circleConnector}/>
+    </main>
+  </>);
+};
+
+
