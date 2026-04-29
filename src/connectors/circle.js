@@ -196,39 +196,64 @@ export class CircleConnector {
   };
 
   /**
-   * https://developers.circle.com/api-reference/circle-mint/account/list-business-recipient-addresses
+   * https://developers.circle.com/api-reference/cpn/managed-payments/address-book/list-address-book-recipients
    * @returns {Promise<void>}
    */
   getRecipientAddresses = async () => {
     const res = await this.makeRequest({
-      endpoint: '/v1/businessAccount/wallets/addresses/recipient',
+      endpoint: '/v1/addressBook/recipients',
       method: 'GET'
     });
 
-    console.log('Fetched recipient addresses', res);
+    console.log('Fetched recipients', res);
 
     return res;
   };
 
   /**
-   * https://developers.circle.com/api-reference/circle-mint/account/create-business-recipient-address
+   * https://developers.circle.com/api-reference/cpn/managed-payments/address-book/create-address-book-recipient
    * @returns {Promise<void>}
    */
-  addRecipientAddress = async ({ address, chain, currency, description, tag, }) => {
+  addRecipientAddress = async ({ address, chain, nickname, email, tag, firstName, lastName, businessName }) => {
     const res = await this.makeRequest({
-      endpoint: '/v1/businessAccount/wallets/addresses/recipient',
+      endpoint: '/v1/addressBook/recipients',
       method: 'POST',
       body: {
         idempotencyKey: uuidv4(),
         addressTag: tag,
         address: address,
         chain: chain,
-        currency: currency,
-        description: description,
+        metadata: {
+          nickname: nickname,
+          email: email,
+        },
+        ...(businessName || (firstName && lastName)) && {
+          identity: {
+            type: businessName ? 'business' : 'individual',
+            firstName, lastName, businessName
+          }
+        }
       }
     });
 
-    console.log('Added recipient address', res);
+    console.log('Added recipient', res);
+
+    return res;
+  };
+
+  /**
+   * https://developers.circle.com/api-reference/cpn/managed-payments/address-book/delete-address-book-recipient
+   * @param param0
+   * @param param0.id
+   * @returns {Promise<void>}
+   */
+  deleteRecipient = async ({ id }) => {
+    const res = await this.makeRequest({
+      endpoint: `/v1/addressBook/recipients/${id}`,
+      method: 'DELETE'
+    });
+
+    console.log('Deleted recipient', res);
 
     return res;
   };

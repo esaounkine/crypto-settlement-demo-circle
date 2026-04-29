@@ -32,7 +32,7 @@ export const CreateTransferForm = ({ recipients, submitForm }) => {
     <form onSubmit={onFormSubmit}>
       <select id={'addressId'}>
         {recipients.map((r, i) =>
-          <option key={`recipient-${i}`} value={r.id}>{r.description} / {r.address} / {r.chain} / {r.currency}</option>)}
+          <option key={`recipient-${i}`} value={r.id}>{r.metadata?.nickname} / {r.metadata?.email} / {r.address} / {r.chain}</option>)}
       </select>
       <input type={'text'} id={'amount'} placeholder={'amount'}/>
       <input type={'text'} id={'currency'} placeholder={'currency'}/>

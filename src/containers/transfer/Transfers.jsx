@@ -21,6 +21,12 @@ export const Transfers = ({ circleConnector }) => {
     await getRecipientAddresses();
   };
 
+  const deleteRecipient = async ({ id }) => {
+    await circleConnector.deleteRecipient({ id });
+
+    await getRecipientAddresses();
+  };
+
   const getTransfers = async () => {
     const res = await circleConnector.getTransfers();
 
@@ -47,7 +53,7 @@ export const Transfers = ({ circleConnector }) => {
         {!showAddRecipientForm ? null : <AddRecipientForm submitForm={createRecipientAddress}/>}
 
         {recipients.map((r, i) =>
-          <Recipient key={`recipient-${i}`} {...r}/>)}
+          <Recipient key={`recipient-${i}`} onDelete={deleteRecipient} {...r}/>)}
 
       </div>
 
