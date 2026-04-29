@@ -3,7 +3,7 @@ import { Liquidity } from '../containers/liquidity/Liquidity.jsx';
 import { ApiKeyInput } from '../containers/settings/ApiKeyInput.jsx';
 import { useMemo, useState } from 'react';
 import { CircleConnector } from '../connectors/circle.js';
-import { Transfer } from '../containers/transfer/Transfer.jsx';
+import { Transfers } from '../containers/transfer/Transfers.jsx';
 
 export const App = () => {
   const [circleApiKey, setCircleApiKey] = useState(import.meta.env.VITE_CIRCLE_API_KEY);
@@ -20,7 +20,7 @@ export const App = () => {
     <main className="container">
       <ApiKeyInput onKeySet={setApiKey} currentValue={circleApiKey}/>
       <Liquidity circleConnector={circleConnector}/>
-      <Transfer circleConnector={circleConnector}/>
+      <Transfers circleConnector={circleConnector}/>
     </main>
   </>);
 };

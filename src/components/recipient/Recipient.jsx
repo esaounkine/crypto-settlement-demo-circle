@@ -19,7 +19,7 @@ export const AddRecipientForm = ({ submitForm }) => {
     const formData = Object.fromEntries(['addressTag', 'address', 'chain', 'currency', 'description']
       .map(id => [id, document.getElementById(id).value]));
 
-    console.log('Form data', formData);
+    console.log('Recipient form data', formData);
 
     submitForm(formData);
   };

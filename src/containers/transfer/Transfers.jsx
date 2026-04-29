@@ -1,10 +1,13 @@
-import styles from './Transfer.module.css';
+import styles from './Transfers.module.css';
 import { AddRecipientForm, Recipient } from '../../components/recipient/Recipient.jsx';
 import { useState } from 'react';
+import { CreateTransferForm, Transfer } from '../../components/transfer/Transfer.jsx';
 
-export const Transfer = ({ circleConnector }) => {
+export const Transfers = ({ circleConnector }) => {
   const [recipients, setRecipients] = useState([]);
   const [showAddRecipientForm, setShowAddRecipientForm] = useState(false);
+  const [transfers, setTransfers] = useState([]);
+  const [showNewTransferForm, setShowNewTransferForm] = useState(false);
 
   const getRecipientAddresses = async () => {
     const res = await circleConnector.getRecipientAddresses();
@@ -16,6 +19,18 @@ export const Transfer = ({ circleConnector }) => {
     await circleConnector.addRecipientAddress(formData);
 
     await getRecipientAddresses();
+  };
+
+  const getTransfers = async () => {
+    const res = await circleConnector.getTransfers();
+
+    setTransfers(res);
+  };
+
+  const createTransfer = async (formData) => {
+    await circleConnector.createTransfer(formData);
+
+    await getTransfers();
   };
 
   return <>
@@ -33,6 +48,20 @@ export const Transfer = ({ circleConnector }) => {
 
         {recipients.map((r, i) =>
           <Recipient key={`recipient-${i}`} {...r}/>)}
+
+      </div>
+
+      <div className={styles.Group}>
+        <div className={styles.Subtitle}>Transfers</div>
+        <div className={styles.GroupControls}>
+          <a href={'#'} onClick={() => setShowNewTransferForm(!showNewTransferForm)}>New</a>
+          <a href={'#'} onClick={getTransfers}>Refresh</a>
+        </div>
+
+        {!showNewTransferForm ? null : <CreateTransferForm recipients={recipients} submitForm={createTransfer}/>}
+
+        {transfers.map((t, i) =>
+          <Transfer key={`transfer-${i}`} {...t}/>)}
 
       </div>
 
