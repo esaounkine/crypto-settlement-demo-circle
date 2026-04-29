@@ -49,7 +49,7 @@ export const BankAccount = ({ id, description, createdAt, trackingRef, circleCon
         <a href={'#'} onClick={() => getDepositInstructions()}>Wire instructions</a>
       </div>
     </div>
-    {instructions ? <>
+    {!instructions ? null : <>
       <div className={styles.Row}>
         <div>{instructions.beneficiary.name}</div>
         <div>/</div>
@@ -73,6 +73,6 @@ export const BankAccount = ({ id, description, createdAt, trackingRef, circleCon
           })}>Wire</a>
         </div>
       </div>
-    </> : null}
+    </>}
   </>;
 };

@@ -200,7 +200,7 @@ export class CircleConnector {
    * @returns {Promise<void>}
    */
   getRecipientAddresses = async () => {
-    const res = this.makeRequest({
+    const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/wallets/addresses/recipient',
       method: 'GET'
     });
@@ -215,7 +215,7 @@ export class CircleConnector {
    * @returns {Promise<void>}
    */
   addRecipientAddress = async ({ address, chain, currency, description, tag, }) => {
-    const res = this.makeRequest({
+    const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/wallets/addresses/recipient',
       method: 'POST',
       body: {
@@ -238,7 +238,7 @@ export class CircleConnector {
    * @returns {Promise<*>}
    */
   getTransfers = async () => {
-    const res = this.makeRequest({
+    const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/transfers',
       method: 'GET'
     });
@@ -253,7 +253,7 @@ export class CircleConnector {
    * @returns {Promise<void>}
    */
   createTransfer = async ({ addressId, amount, currency, ref }) => {
-    const res = this.makeRequest({
+    const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/transfers',
       method: 'POST',
       body: {

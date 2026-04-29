@@ -1,5 +1,5 @@
  /* Global CSS overrides */
 
  input {
-   height: 0.8rem !important;
+   font-size: unset;
  }
