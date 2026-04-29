@@ -299,4 +299,37 @@ export class CircleConnector {
 
     return res;
   };
+
+  getPayouts = async () => {
+    const res = await this.makeRequest({
+      endpoint: '/v1/payouts',
+      method: 'GET'
+    });
+
+    console.log('Fetched payouts', res);
+
+    return res;
+  };
+
+  createPayout = async ({ recipientId, purpose, amount, currency }) => {
+    const res = await this.makeRequest({
+      endpoint: '/v1/payouts',
+      method: 'POST',
+      body: {
+        idempotencyKey: uuidv4(),
+        destination: {
+          type: 'address_book',
+          id: recipientId,
+        },
+        amount: {
+          amount, currency
+        },
+        purposeOfTransfer: purpose
+      }
+    });
+
+    console.log('Created payout', res);
+
+    return res;
+  };
 }

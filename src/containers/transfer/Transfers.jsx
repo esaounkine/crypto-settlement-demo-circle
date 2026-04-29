@@ -1,13 +1,13 @@
 import styles from './Transfers.module.css';
 import { AddRecipientForm, Recipient } from '../../components/recipient/Recipient.jsx';
 import { useState } from 'react';
-import { CreateTransferForm, Transfer } from '../../components/transfer/Transfer.jsx';
+import { CreatePayoutForm, Payout } from '../../components/transfer/Payout.jsx';
 
 export const Transfers = ({ circleConnector }) => {
   const [recipients, setRecipients] = useState([]);
   const [showAddRecipientForm, setShowAddRecipientForm] = useState(false);
-  const [transfers, setTransfers] = useState([]);
-  const [showNewTransferForm, setShowNewTransferForm] = useState(false);
+  const [payouts, setPayouts] = useState([]);
+  const [showNewPayoutForm, setShowNewPayoutForm] = useState(false);
 
   const getRecipientAddresses = async () => {
     const res = await circleConnector.getRecipientAddresses();
@@ -27,16 +27,16 @@ export const Transfers = ({ circleConnector }) => {
     await getRecipientAddresses();
   };
 
-  const getTransfers = async () => {
-    const res = await circleConnector.getTransfers();
+  const getPayouts = async () => {
+    const res = await circleConnector.getPayouts();
 
-    setTransfers(res);
+    setPayouts(res);
   };
 
-  const createTransfer = async (formData) => {
-    await circleConnector.createTransfer(formData);
+  const createPayout = async (formData) => {
+    await circleConnector.createPayout(formData);
 
-    await getTransfers();
+    await getPayouts();
   };
 
   return <>
@@ -58,16 +58,16 @@ export const Transfers = ({ circleConnector }) => {
       </div>
 
       <div className={styles.Group}>
-        <div className={styles.Subtitle}>Transfers</div>
+        <div className={styles.Subtitle}>Payouts</div>
         <div className={styles.GroupControls}>
-          <a href={'#'} onClick={() => setShowNewTransferForm(!showNewTransferForm)}>New</a>
-          <a href={'#'} onClick={getTransfers}>Refresh</a>
+          <a href={'#'} onClick={() => setShowNewPayoutForm(!showNewPayoutForm)}>New</a>
+          <a href={'#'} onClick={getPayouts}>Refresh</a>
         </div>
 
-        {!showNewTransferForm ? null : <CreateTransferForm recipients={recipients} submitForm={createTransfer}/>}
+        {!showNewPayoutForm ? null : <CreatePayoutForm recipients={recipients} submitForm={createPayout}/>}
 
-        {transfers.map((t, i) =>
-          <Transfer key={`transfer-${i}`} {...t}/>)}
+        {payouts.map((t, i) =>
+          <Payout key={`transfer-${i}`} {...t}/>)}
 
       </div>
 
