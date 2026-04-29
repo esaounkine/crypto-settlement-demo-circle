@@ -7,10 +7,13 @@
     position: relative;
 }
 
-.RefreshButton {
+.GroupControls {
     position: absolute;
     top: 0;
     right: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 5pt;
 }
 
 .Title {

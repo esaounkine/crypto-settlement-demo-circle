@@ -11,11 +11,14 @@ export class CircleConnector {
     const queryString = queryParams
       ? Object.entries(queryParams).map(([key, value]) => `${key}=${value}`).join('&')
       : '';
+    const bodyString = JSON.stringify(body);
+
     const response = await fetch(`https://api-sandbox.circle.com${endpoint}?${queryString}`, {
-      body,
+      body: bodyString,
       method,
       headers: {
-        'Authorization': `Bearer ${this.apikey}`
+        'Authorization': `Bearer ${this.apikey}`,
+        'Content-type': 'application/json'
       }
     });
 
@@ -58,14 +61,14 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/circle-mint/account/create-business-wire-account
    * @returns {Promise<void>}
    */
-  linkBankAccount = async ({ idempotencyKey }) => {
+  linkBankAccount = async ({ accountNumber, routingNumber }) => {
     const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/banks/wires',
       method: 'POST',
       body: {
-        idempotencyKey: idempotencyKey ?? uuidv4(),
-        accountNumber: '12340010',
-        routingNumber: '121000248',
+        idempotencyKey: uuidv4(),
+        accountNumber: accountNumber ?? '12340010',
+        routingNumber: routingNumber ?? '121000248',
         billingDetails: {
           name: 'Satoshi Nakamoto',
           city: 'Boston',
@@ -96,10 +99,10 @@ export class CircleConnector {
    * @returns {Promise<void>}
    */
   getWireInstructions = async ({
-    transferId, currency
+    bankAccountId, currency
   }) => {
     const res = await this.makeRequest({
-      endpoint: `/v1/businessAccount/banks/wires/${transferId}/instructions`,
+      endpoint: `/v1/businessAccount/banks/wires/${bankAccountId}/instructions`,
       method: 'GET',
       queryParams: {
         currency: currency,
@@ -122,7 +125,7 @@ export class CircleConnector {
       endpoint: '/v1/mocks/payments/wire',
       method: 'POST',
       body: {
-        trackingRef: trackingRef ?? 'CIR13FB13A',
+        trackingRef: trackingRef,
         amount: {
           amount: amount,
           currency: currency,
@@ -130,7 +133,7 @@ export class CircleConnector {
         beneficiaryBank: {
           accountNumber: accountNumber
         },
-        memo: memo
+        ...memo && { memo: memo }
       }
     });
 
