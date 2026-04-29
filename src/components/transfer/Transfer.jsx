@@ -1,4 +1,5 @@
 import styles from './Transfer.module.css';
+import { CurrencySelect } from '../currency-select/CurrencySelect.jsx';
 
 export const Transfer = (t) => {
   return <>
@@ -20,7 +21,7 @@ export const CreateTransferForm = ({ recipients, submitForm }) => {
   const onFormSubmit = async (e) => {
     e.preventDefault();
 
-    const formData = Object.fromEntries(['addressId','amount','currency','ref']
+    const formData = Object.fromEntries(['addressId', 'amount', 'currency', 'ref']
       .map(id => [id, document.getElementById(id).value]));
 
     console.log('Transfer form data', formData);
@@ -32,10 +33,11 @@ export const CreateTransferForm = ({ recipients, submitForm }) => {
     <form onSubmit={onFormSubmit}>
       <select id={'addressId'}>
         {recipients.map((r, i) =>
-          <option key={`recipient-${i}`} value={r.id}>{r.metadata?.nickname} / {r.metadata?.email} / {r.address} / {r.chain}</option>)}
+          <option key={`recipient-${i}`}
+                  value={r.id}>{r.metadata?.nickname} / {r.metadata?.email} / {r.address} / {r.chain}</option>)}
       </select>
       <input type={'text'} id={'amount'} placeholder={'amount'}/>
-      <input type={'text'} id={'currency'} placeholder={'currency'}/>
+      <CurrencySelect id={'currency'} value={'USD'}/>
       <input type={'text'} id={'ref'} placeholder={'ref'}/>
       <input type={'submit'} value={'Submit'}/>
     </form>
