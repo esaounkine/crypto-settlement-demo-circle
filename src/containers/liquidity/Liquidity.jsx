@@ -1,8 +1,8 @@
-import styles from './Liquidity.module.css';
 import { useState } from 'react';
 import { Balance } from '../../components/balance/Balance.jsx';
 import { Wallet } from '../../components/wallet/Wallet.jsx';
 import { BankAccount } from '../../components/bank-account/BankAccount.jsx';
+import { Container, Group } from '../../components/group-container/Container.jsx';
 
 export const Liquidity = ({ circleConnector }) => {
   const [balances, setBalances] = useState([]);
@@ -32,40 +32,30 @@ export const Liquidity = ({ circleConnector }) => {
   };
 
   return (<>
-    <section className={styles.Container}>
-      <div className={styles.Title}>Liquidity</div>
-      <div className={styles.Group}>
-        <div className={styles.Subtitle}>Balances</div>
-        <div className={styles.GroupControls}>
-          <a href={'#'} onClick={getBalances}>Refresh</a>
-        </div>
-
+    <Container title={'Liquidity'}>
+      <Group title={'Balances'} controls={<>
+        <a href={'#'} onClick={getBalances}>Refresh</a>
+      </>}>
         {balances.map((b, i) =>
           <Balance key={`balance-${i}`} currency={b.currency} value={b.amount}/>)}
+      </Group>
 
-      </div>
-      <div className={styles.Group}>
-        <div className={styles.Subtitle}>Wallets</div>
-        <div className={styles.GroupControls}>
-          <a href={'https://faucet.circle.com/'}>Faucet</a>
-          <a href={'#'} onClick={getWallets}>Refresh</a>
-        </div>
-
+      <Group title={'Wallets'} controls={<>
+        <a href={'https://faucet.circle.com/'}>Faucet</a>
+        <a href={'#'} onClick={getWallets}>Refresh</a>
+      </>}>
         {wallets.map((w, i) =>
           <Wallet key={`wallet-${i}`} chain={w.chain} currency={w.currency} address={w.address}/>)}
-      </div>
-      <div className={styles.Group}>
-        <div className={styles.Subtitle}>Bank accounts</div>
-        <div className={styles.GroupControls}>
-          <a href={'#'} onClick={getBankAccounts}>Refresh</a>
-        </div>
+      </Group>
 
+      <Group title={'Bank accounts'} controls={<>
+        <a href={'#'} onClick={getBankAccounts}>Refresh</a>
+      </>}>
         {bankAccounts.map((a, i) =>
           <BankAccount key={`account-${i}`} {...a} onDepositComplete={onBankDeposit}
                        circleConnector={circleConnector}/>)}
-      </div>
+      </Group>
 
-    </section>
-
+    </Container>
   </>);
 };

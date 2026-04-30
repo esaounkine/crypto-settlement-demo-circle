@@ -1,7 +1,7 @@
-import styles from './Transfers.module.css';
 import { AddRecipientForm, Recipient } from '../../components/recipient/Recipient.jsx';
 import { useState } from 'react';
 import { CreatePayoutForm, Payout } from '../../components/transfer/Payout.jsx';
+import { Container, Group } from '../../components/group-container/Container.jsx';
 
 export const Transfers = ({ circleConnector }) => {
   const [recipients, setRecipients] = useState([]);
@@ -40,37 +40,31 @@ export const Transfers = ({ circleConnector }) => {
   };
 
   return <>
-    <div className={styles.Container}>
-      <div className={styles.Title}>Transfer</div>
-
-      <div className={styles.Group}>
-        <div className={styles.Subtitle}>Recipients</div>
-        <div className={styles.GroupControls}>
-          <a href={'#'} onClick={() => setShowAddRecipientForm(!showAddRecipientForm)}>Add</a>
-          <a href={'#'} onClick={getRecipientAddresses}>Refresh</a>
-        </div>
+    <Container title={'Transfers'}>
+      <Group title={'Recipients'} controls={<>
+        <a href={'#'} onClick={() => setShowAddRecipientForm(!showAddRecipientForm)}>Add</a>
+        <a href={'#'} onClick={getRecipientAddresses}>Refresh</a>
+      </>}>
 
         {!showAddRecipientForm ? null : <AddRecipientForm submitForm={createRecipientAddress}/>}
 
         {recipients.map((r, i) =>
           <Recipient key={`recipient-${i}`} onDelete={deleteRecipient} {...r}/>)}
 
-      </div>
+      </Group>
 
-      <div className={styles.Group}>
-        <div className={styles.Subtitle}>Payouts</div>
-        <div className={styles.GroupControls}>
-          <a href={'#'} onClick={() => setShowNewPayoutForm(!showNewPayoutForm)}>New</a>
-          <a href={'#'} onClick={getPayouts}>Refresh</a>
-        </div>
+      <Group title={'Payouts'} controls={<>
+        <a href={'#'} onClick={() => setShowNewPayoutForm(!showNewPayoutForm)}>New</a>
+        <a href={'#'} onClick={getPayouts}>Refresh</a>
+      </>}>
 
         {!showNewPayoutForm ? null : <CreatePayoutForm recipients={recipients} submitForm={createPayout}/>}
 
         {payouts.map((t, i) =>
           <Payout key={`transfer-${i}`} {...t}/>)}
 
-      </div>
+      </Group>
 
-    </div>
+    </Container>
   </>;
 };

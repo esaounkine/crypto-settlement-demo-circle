@@ -1,0 +1,29 @@
+.Container {
+    margin: 10px 0;
+    border-bottom: 1pt solid black;
+}
+
+.Group {
+    position: relative;
+    margin: 5px 0;
+    border-top: 1pt dashed darkgray;
+}
+
+.GroupControls {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 5pt;
+}
+
+.Title {
+    font-size: 1.2rem;
+    font-weight: 650;
+}
+
+.Subtitle {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
