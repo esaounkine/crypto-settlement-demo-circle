@@ -40,7 +40,42 @@ export const CreatePayoutForm = ({ recipients, submitForm }) => {
       <Dropdown id={'purpose'}
                 values={[
                   // https://developers.circle.com/circle-mint/crypto-payouts-payment-reason-codes
-                  'PMT000', 'PMT001', 'PMT002', 'PMT003', 'PMT004', 'PMT005', 'PMT007', 'PMT008', 'PMT009', 'PMT010', 'PMT011', 'PMT012', 'PMT013', 'PMT014', 'PMT015', 'PMT016', 'PMT017', 'PMT018', 'PMT019', 'PMT020', 'PMT021', 'PMT022', 'PMT023', 'PMT024', 'PMT025', 'PMT026', 'PMT027', 'PMT028', 'PMT029', 'PMT030'
+                  { value: 'PMT000', label: 'Others', },
+                  { value: 'PMT001', label: 'Invoice payment', },
+                  { value: 'PMT002', label: 'Payment for services', },
+                  { value: 'PMT003', label: 'Payment for software', },
+                  { value: 'PMT004', label: 'Payment for imported goods', },
+                  { value: 'PMT005', label: 'Travel services', },
+                  { value: 'PMT007', label: 'Repayment of loans', },
+                  { value: 'PMT008', label: 'Payroll', },
+                  { value: 'PMT009', label: 'Payment of property rental', },
+                  { value: 'PMT010', label: 'Information service charges', },
+                  { value: 'PMT011', label: 'Advertising and public relations related expenses', },
+                  { value: 'PMT012', label: 'Royalty fees, trademark fees, patent fees, and copyright fees', },
+                  {
+                    value: 'PMT013',
+                    label: 'Fees for brokers, front end fee, commitment fee, guarantee fee, and custodian fee',
+                  },
+                  {
+                    value: 'PMT014',
+                    label: 'Fees for advisors, technical assistance, and academic knowledge including remuneration for specialists',
+                  },
+                  { value: 'PMT015', label: 'Representative office expenses', },
+                  { value: 'PMT016', label: 'Tax payment', },
+                  { value: 'PMT017', label: 'Transportation fees for goods', },
+                  { value: 'PMT018', label: 'Construction costs/expenses', },
+                  { value: 'PMT019', label: 'Insurance premium', },
+                  { value: 'PMT020', label: 'General goods trades (offline)', },
+                  { value: 'PMT021', label: 'Insurance claims payment', },
+                  { value: 'PMT022', label: 'Remittance payments to friends or family', },
+                  { value: 'PMT023', label: 'Education-related student expenses', },
+                  { value: 'PMT024', label: 'Medical treatment', },
+                  { value: 'PMT025', label: 'Donations', },
+                  { value: 'PMT026', label: 'Mutual fund investment', },
+                  { value: 'PMT027', label: 'Currency exchange', },
+                  { value: 'PMT028', label: 'Advance payments for goods', },
+                  { value: 'PMT029', label: 'Merchant settlement', },
+                  { value: 'PMT030', label: 'Repatriation fund settlement', },
                 ]}/>
       <input type={'submit'} value={'Submit'}/>
     </form>
