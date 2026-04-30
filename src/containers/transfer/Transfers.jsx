@@ -1,6 +1,6 @@
 import { AddRecipientForm, Recipient } from '../../components/recipient/Recipient.jsx';
 import { useState } from 'react';
-import { CreatePayoutForm, Payout } from '../../components/transfer/Payout.jsx';
+import { CreatePayoutForm, Payout } from '../../components/payout/Payout.jsx';
 import { Container, Group } from '../../components/group-container/Container.jsx';
 
 export const Transfers = ({ circleConnector }) => {

@@ -5,7 +5,8 @@ export const Payout = (t) => {
   return <>
     <div className={styles.Container}>
       <div>{t.status}</div>
-      <div>{t.destination.addressTag}</div>
+      <div>{t.id}</div>
+      <div>Destination {t.destination.type}:{t.destination.id}</div>
       <div>{!t.destination.chain ? null : `${t.destination.chain} /`} {t.destination.address}</div>
       <div>{t.amount.amount} {t.amount.currency} &rarr; {t.toAmount.amount} {t.toAmount.currency}</div>
       <div>{(t.fees ?? []).map((f, i) =>
