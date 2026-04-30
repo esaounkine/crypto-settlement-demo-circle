@@ -159,9 +159,6 @@ export class CircleConnector {
 
   /**
    * https://developers.circle.com/api-reference/circle-mint/account/create-business-deposit-address
-   * @param param0
-   * @param param0.currency
-   * @param param0.chain
    * @returns {Promise<*>}
    */
   createWallet = async ({ currency, chain }) => {
@@ -243,8 +240,6 @@ export class CircleConnector {
 
   /**
    * https://developers.circle.com/api-reference/cpn/managed-payments/address-book/delete-address-book-recipient
-   * @param param0
-   * @param param0.id
    * @returns {Promise<void>}
    */
   deleteRecipient = async ({ id }) => {
@@ -300,6 +295,10 @@ export class CircleConnector {
     return res;
   };
 
+  /**
+   * https://developers.circle.com/api-reference/cpn/managed-payments/payouts/list-payouts
+   * @returns {Promise<*>}
+   */
   getPayouts = async () => {
     const res = await this.makeRequest({
       endpoint: '/v1/payouts',
@@ -311,6 +310,10 @@ export class CircleConnector {
     return res;
   };
 
+  /**
+   * https://developers.circle.com/api-reference/cpn/managed-payments/payouts/create-payout
+   * @returns {Promise<*>}
+   */
   createPayout = async ({ recipientId, purpose, amount, currency }) => {
     const res = await this.makeRequest({
       endpoint: '/v1/payouts',
@@ -329,6 +332,61 @@ export class CircleConnector {
     });
 
     console.log('Created payout', res);
+
+    return res;
+  };
+
+  /**
+   * https://developers.circle.com/api-reference/cpn/managed-payments/payment-intents/list-payment-intents
+   * @returns {Promise<*>}
+   */
+  getPayins = async () => {
+    const res = await this.makeRequest({
+      endpoint: '/v1/paymentIntents',
+      method: 'GET'
+    });
+
+    console.log('Fetched payins', res);
+
+    return res;
+  };
+
+  /**
+   * https://developers.circle.com/api-reference/cpn/managed-payments/payment-intents/get-payment-intent
+   * @returns {Promise<void>}
+   */
+  getPayinDetails = async ({ id }) => {
+    const res = await this.makeRequest({
+      endpoint: `/v1/paymentIntents/${id}`,
+      method: 'GET'
+    });
+
+    console.log('Fetched payin details', res);
+
+    return res;
+  };
+
+  /**
+   * https://developers.circle.com/api-reference/cpn/managed-payments/payment-intents/create-payment-intent
+   * @returns {Promise<*>}
+   */
+  createPayin = async ({ currency, settlementCurrency, chain }) => {
+    const res = await this.makeRequest({
+      endpoint: '/v1/paymentIntents',
+      method: 'POST',
+      body: {
+        idempotencyKey: uuidv4(),
+        currency: currency,
+        settlementCurrency: settlementCurrency,
+        paymentMethods: [{
+          type: 'blockchain',
+          chain: chain
+        }],
+        type: 'continuous'
+      }
+    });
+
+    console.log('Created payin', res);
 
     return res;
   };
