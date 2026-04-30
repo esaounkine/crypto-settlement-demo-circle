@@ -4,6 +4,7 @@ import { Wallet } from '../../components/wallet/Wallet.jsx';
 import { BankAccount } from '../../components/bank-account/BankAccount.jsx';
 import { Container, Group } from '../../components/group-container/Container.jsx';
 import { Deposit } from '../../components/deposit/Deposit.jsx';
+import { AddWithdrawalForm, Withdrawal } from '../../components/withdrawal/Withdrawal.jsx';
 
 export const Liquidity = ({ circleConnector }) => {
   const [balances, setBalances] = useState([]);
@@ -11,6 +12,7 @@ export const Liquidity = ({ circleConnector }) => {
   const [bankAccounts, setBankAccounts] = useState([]);
   const [deposits, setDeposits] = useState([]);
   const [withdrawals, setWithdrawals] = useState([]);
+  const [showAddWithdrawalForm, setShowAddWithdrawalForm] = useState(false);
 
   const getBalances = async () => {
     const res = await circleConnector.getBalances();
@@ -46,6 +48,12 @@ export const Liquidity = ({ circleConnector }) => {
     setWithdrawals(res);
   };
 
+  const createWithdrawal = async (formData) => {
+    await circleConnector.createBusinessPayout(formData);
+
+    await getWithdrawals();
+  };
+
   return (<>
     <Container title={'Liquidity'}>
       <Group title={'Balances'} controls={<>
@@ -77,6 +85,18 @@ export const Liquidity = ({ circleConnector }) => {
 
         {deposits.map((d, i) =>
           <Deposit key={`deposit-${i}`} {...d}/>)}
+      </Group>
+
+      <Group title={'Withdrawals'} controls={<>
+        <a href={'#'} onClick={() => setShowAddWithdrawalForm(!showAddWithdrawalForm)}>Add</a>
+        <a href={'#'} onClick={getWithdrawals}>Refresh</a>
+      </>}>
+
+        {!showAddWithdrawalForm ? null :
+          <AddWithdrawalForm submitForm={createWithdrawal} bankAccounts={bankAccounts}/>}
+
+        {withdrawals.map((d, i) =>
+          <Withdrawal key={`withdrawal-${i}`} {...d}/>)}
       </Group>
     </Container>
   </>);

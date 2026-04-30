@@ -1,0 +1,38 @@
+import styles from './Withdrawal.module.css';
+import { Dropdown } from '../dropdown/Dropdown.jsx';
+
+export const Withdrawal = (w) => {
+  return <>
+    <div className={styles.Container}>
+      <div>{w.status}</div>
+      <div>{w.amount.amount} {w.amount.currency}</div>
+      <div>{w.destination.type}:{w.destination.id}</div>
+    </div>
+  </>;
+};
+
+export const AddWithdrawalForm = ({ bankAccounts, submitForm }) => {
+  const onFormSubmit = async (e) => {
+    e.preventDefault();
+
+    const formData = Object.fromEntries(['bankAccountId', 'amount', 'currency', 'ref']
+      .map(id => [id, document.getElementById(id).value]));
+
+    console.log('Withdrawal form data', formData);
+
+    submitForm(formData);
+  };
+
+  return <>
+    <form onSubmit={onFormSubmit}>
+      <input type={'text'} id={'amount'} placeholder={'amount'}/>
+      <Dropdown id={'currency'} values={['USD']}/>
+      <Dropdown id={'bankAccountId'} values={bankAccounts.map((b) => ({
+        value: b.id,
+        label: b.description
+      }))}/>
+      <input type={'text'} id={'ref'} placeholder={'ref'}/>
+      <input type={'submit'} value={'Submit'}/>
+    </form>
+  </>;
+};
