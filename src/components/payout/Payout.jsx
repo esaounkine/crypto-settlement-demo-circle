@@ -31,11 +31,10 @@ export const CreatePayoutForm = ({ recipients, submitForm }) => {
 
   return <>
     <form onSubmit={onFormSubmit}>
-      <select id={'recipientId'}>
-        {recipients.map((r, i) =>
-          <option key={`recipient-${i}`}
-                  value={r.id}>{r.metadata?.nickname} / {r.metadata?.email} / {r.address} / {r.chain}</option>)}
-      </select>
+      <Dropdown id={'recipientId'} values={recipients.map((r) => ({
+        value: r.id,
+        label: `${r.metadata?.nickname} / ${r.metadata?.email} / ${r.address} / ${r.chain}`
+      }))}/>
       <input type={'text'} id={'amount'} placeholder={'amount'}/>
       <Dropdown id={'currency'} values={['USD']}/>
       <Dropdown id={'purpose'}
