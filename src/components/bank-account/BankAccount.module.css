@@ -2,4 +2,9 @@
     display: flex;
     flex-direction: row;
     gap: 0.5rem;
+    margin: 15pt 0;
+}
+
+.Note {
+    background-color: rgb(246 243 211 / 0.95);
 }

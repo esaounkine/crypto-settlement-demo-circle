@@ -5,6 +5,7 @@ export const BankAccount = ({ id, description, createdAt, trackingRef, circleCon
   const [isSendingWire, setSendingWire] = useState(false);
   const [instructions, setInstructions] = useState(null);
   const [depositAmount, setDepositAmount] = useState(0);
+  const [mockWire, setMockWire] = useState(null);
 
   const getDepositInstructions = async () => {
     const res = await circleConnector.getWireInstructions({
@@ -29,6 +30,7 @@ export const BankAccount = ({ id, description, createdAt, trackingRef, circleCon
       currency
     });
 
+    setMockWire(res);
     setSendingWire(false);
 
     if (res.status === 'pending') {
@@ -72,6 +74,17 @@ export const BankAccount = ({ id, description, createdAt, trackingRef, circleCon
             amount: depositAmount
           })}>Wire</a>
         </div>
+      </div>
+    </>}
+    {!mockWire ? null : <>
+      <div className={styles.Row}>
+        <div>{mockWire.status}</div>
+        <div>{mockWire.amount.amount} {mockWire.amount.currency}</div>
+        <div>{mockWire.trackingRef}</div>
+      </div>
+      <div className={styles.Row}>
+        <div
+          className={styles.Note}>{'The sandbox environment processes mock wire deposits in batches. A mock wire may take up to 15 minutes to complete.'}</div>
       </div>
     </>}
   </>;
