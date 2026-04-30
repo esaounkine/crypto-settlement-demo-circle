@@ -182,12 +182,54 @@ export class CircleConnector {
    * @returns {Promise<void>}
    */
   getDeposits = async () => {
-    const res = this.makeRequest({
+    const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/deposits',
       method: 'GET'
     });
 
     console.log('Fetched deposits', res);
+
+    return res;
+  };
+
+  /**
+   * https://developers.circle.com/api-reference/circle-mint/account/list-business-payouts
+   * @returns {Promise<void>}
+   */
+  getBusinessPayouts = async () => {
+    const res = await this.makeRequest({
+      endpoint: '/v1/businessAccount/payouts',
+      method: 'GET',
+    });
+
+    console.log('Fetched business payouts', res);
+
+    return res;
+  };
+
+  /**
+   * https://developers.circle.com/api-reference/circle-mint/account/create-business-payout
+   * @returns {Promise<void>}
+   */
+  createBusinessPayout = async ({ bankAccountId, amount, currency, ref }) => {
+    const res = await this.makeRequest({
+      endpoint: '/v1/businessAccount/payouts',
+      method: 'POST',
+      body: {
+        idempotencyKey: uuidv4(),
+        destination: {
+          type: 'wire',
+          id: bankAccountId
+        },
+        amount: {
+          amount: amount,
+          currency: currency
+        },
+        customerExternalRef: ref
+      }
+    });
+
+    console.log('Added business payout', res);
 
     return res;
   };
