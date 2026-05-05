@@ -1,0 +1,7 @@
+.Container {
+  height: 30pt;
+  max-height: 50pt;
+  background-size: contain;
+  background-image: url('/img/logo.png');
+  margin: 10pt;
+}
