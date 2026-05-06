@@ -1,32 +1,36 @@
 import './App.module.css';
 import { Liquidity } from '../containers/liquidity/Liquidity.jsx';
 import { ApiKeyInput } from '../containers/settings/ApiKeyInput.jsx';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { CircleConnector } from '../connectors/circle.js';
 import { Transfers } from '../containers/transfer/Transfers.jsx';
 import { Payins } from '../containers/payins/Payins.jsx';
 import { Logo } from '../components/logo/Logo.jsx';
+import { SettingsStorageManager } from '../connectors/StorageManager.js';
+
+const settingsStorageManager = new SettingsStorageManager();
 
 export const App = () => {
-  const [circleApiKey, setCircleApiKey] = useState(import.meta.env.VITE_CIRCLE_API_KEY);
+  const [settings, setSettings] = settingsStorageManager.useState();
   const circleConnector = useMemo(() => {
-    return new CircleConnector(circleApiKey);
-  }, [circleApiKey]);
+    return new CircleConnector(settings.circleApiKey);
+  }, [settings]);
 
   const setApiKey = (apiKey) => {
-    setCircleApiKey(apiKey);
+    setSettings(prev => ({
+      ...prev,
+      circleApiKey: apiKey,
+    }));
   };
 
 
   return (<>
     <main className="container">
-      <Logo/>
-      <ApiKeyInput onKeySet={setApiKey} currentValue={circleApiKey}/>
-      <Liquidity circleConnector={circleConnector}/>
-      <Transfers circleConnector={circleConnector}/>
-      <Payins circleConnector={circleConnector}/>
+      <Logo />
+      <ApiKeyInput onKeySet={setApiKey} currentValue={settings.circleApiKey} />
+      <Liquidity circleConnector={circleConnector} />
+      <Transfers circleConnector={circleConnector} />
+      <Payins circleConnector={circleConnector} />
     </main>
   </>);
 };
-
-
