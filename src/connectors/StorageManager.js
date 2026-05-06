@@ -37,15 +37,22 @@ class StorageManager {
   useState() {
     const [value, setValue] = useState(() => this.get() ?? {});
 
-    const setPersisted = (updater) => {
-      setValue(prev => {
-        const next = typeof updater === 'function' ? updater(prev) : updater;
+    const setPersisted = (next) => {
+      setValue(() => {
         this.set(next);
         return next;
       });
     };
 
-    return [value, setPersisted];
+    const updatePersisted = (partial) => {
+      setValue(prev => {
+        const next = { ...prev, ...partial };
+        this.set(next);
+        return next;
+      });
+    };
+
+    return [value, setPersisted, updatePersisted];
   }
 }
 

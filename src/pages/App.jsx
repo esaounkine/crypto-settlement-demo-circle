@@ -11,16 +11,13 @@ import { SettingsStorageManager } from '../connectors/StorageManager.js';
 const settingsStorageManager = new SettingsStorageManager();
 
 export const App = () => {
-  const [settings, setSettings] = settingsStorageManager.useState();
+  const [settings, setSettings, updateSettings] = settingsStorageManager.useState();
   const circleConnector = useMemo(() => {
     return new CircleConnector(settings.circleApiKey);
   }, [settings]);
 
   const setApiKey = (apiKey) => {
-    setSettings(prev => ({
-      ...prev,
-      circleApiKey: apiKey,
-    }));
+    updateSettings({ circleApiKey: apiKey });
   };
 
 
