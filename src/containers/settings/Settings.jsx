@@ -1,9 +1,9 @@
 import { Container, Group } from '../../components/group-container/Container.jsx';
 import styles from './Settings.module.css';
 
-export const Settings = ({ settings, onApiKeySet }) => {
-  const onInput = (e) => {
-    onApiKeySet(e.target.value);
+export const Settings = ({ settings, updateSettings }) => {
+  const onApiKeyInput = (e) => {
+    updateSettings({ circleApiKey: e.target.value });
   };
 
   return <>
@@ -14,7 +14,7 @@ export const Settings = ({ settings, onApiKeySet }) => {
           <input id={'circle-api-key'}
                  type={'text'}
                  placeholder={'Enter API Key'}
-                 onChange={onInput}
+                 onChange={onApiKeyInput}
                  value={settings.circleApiKey ?? ''}
           />
         </form>
@@ -22,4 +22,3 @@ export const Settings = ({ settings, onApiKeySet }) => {
     </Container>
   </>;
 };
-

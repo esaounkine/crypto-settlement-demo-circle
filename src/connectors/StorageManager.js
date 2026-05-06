@@ -52,12 +52,18 @@ class StorageManager {
       });
     };
 
-    return [value, setPersisted, updatePersisted];
+    return [value, updatePersisted, setPersisted];
   }
 }
 
 export class SettingsStorageManager extends StorageManager {
+  constructor(tenantId) {
+    super(`crypto-demo-${tenantId}-settings-v1.0`);
+  }
+}
+
+export class TenantSelectionStorageManager extends StorageManager {
   constructor() {
-    super('crypto-demo-settings-v1.0');
+    super('crypto-demo-tenant-v1.0');
   }
 }

@@ -6,22 +6,19 @@ import { Liquidity } from '../containers/liquidity/Liquidity.jsx';
 import { Transfers } from '../containers/transfer/Transfers.jsx';
 import { Payins } from '../containers/payins/Payins.jsx';
 
-const settingsStorageManager = new SettingsStorageManager();
+export const Main = ({ sectionId, tenant }) => {
+  const settingsStorageManager = new SettingsStorageManager(tenant.id);
 
-export const Main = ({ sectionId }) => {
-  const [settings, , updateSettings] = settingsStorageManager.useState();
+  const [settings, updateSettings] = settingsStorageManager.useState();
+
   const circleConnector = useMemo(() => {
     return new CircleConnector(settings.circleApiKey);
   }, [settings]);
 
-  const setApiKey = (apiKey) => {
-    updateSettings({ circleApiKey: apiKey });
-  };
-
   const getSectionComponent = () => {
     switch (sectionId) {
       case 'settings':
-        return <Settings settings={settings} onApiKeySet={setApiKey} />;
+        return <Settings settings={settings} updateSettings={updateSettings} />;
       case 'liquidity':
         return <Liquidity circleConnector={circleConnector} />;
       case 'transfers':
