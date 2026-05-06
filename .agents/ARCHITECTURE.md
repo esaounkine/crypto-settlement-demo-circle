@@ -4,7 +4,7 @@
 
 The domain is described in `DOMAIN.md`. This document describes how the code is organized to implement that domain, and the key technical decisions behind it.
 
-This is a React application, built with Vite. The code is organized in a layered architecture. The code aims at reusability and isolation of concerns.
+This is a React application, built with Vite. The code is organized in a layered architecture. The code favors simple, explicit composition and isolation of concerns.
 
 ## Layers
 
@@ -48,9 +48,19 @@ Presentational components, each in their own folder with co-located CSS Module:
 
 ## Dependencies
 
-1. The dependencies (as variables) are injected into the dependent components/containers
-2. The individual components manage in isolation their domain of responsibility
-3. Ultimately, the persistence layer provides a way to store and recover state
+1. Dependencies are injected into dependent components/containers explicitly via props
+2. Individual components manage their own domain of responsibility in isolation
+3. Parent-owned state is passed down with plain props or simple render functions when composition needs to stay explicit
+4. Ultimately, the persistence layer provides a way to store and recover state
+
+## Layer Ownership
+
+- Entry points wire the application together
+- Pages compose feature containers and application-level dependencies
+- Containers own feature state, API orchestration, and feature-level UI structure
+- Components render reusable or presentational UI
+- Connectors isolate API clients and persistence details
+- Do not move logic into a nearby layer just because it is convenient
 
 ## Key Technical Decisions
 
@@ -59,4 +69,4 @@ Presentational components, each in their own folder with co-located CSS Module:
 - **No global state** — Each container manages its own state independently
 - **CSS Modules** — Scoped styles prevent class name collisions; Pico CSS provides the design baseline; global overrides can be injected via `public/css/overrides.css`
 - **No heavy dependencies** - For trivial implementations we rely on writing the code or leveraging the standard technologies
-
+- **Simple composition first** — Prefer functions, props, local state, and small arrays before adding framework-heavy patterns or new abstractions

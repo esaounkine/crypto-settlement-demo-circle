@@ -25,6 +25,7 @@
 - Wrap JSX returns in `<>...</>` (fragments)
 - Keep components small and focused — one visual concern per component
 - Containers handle state and API calls; components are presentational
+- Prefer explicit props and callbacks over hidden prop injection, context, or clever React APIs
 
 ## Styling
 
@@ -45,8 +46,16 @@
 
 - Use React `useState` for local/container state
 - For persisted state, use `StorageManager.useState()` which syncs to `localStorage`
-- Pass `circleConnector` as a prop from `Main` down to containers
+- Pass dependencies and selected state explicitly as props
 - No global state, no context providers (yet) — keep it simple
+
+## Simplicity & Explicitness
+
+- Prefer the simplest construct that solves the problem: functions, props, arrays, and local state first
+- Use render props only when parent-owned state must be passed explicitly through composition
+- Avoid adding files, layers, wrappers, or abstractions unless they clearly reduce complexity
+- Prefer readable, local code over premature reuse; abstract only after a repeated pattern is stable
+- Every addition should have a direct reason tied to the requested behavior
 
 ## Code Style
 
@@ -65,4 +74,4 @@
 - Don't add a router unless explicitly asked
 - Don't create `index.js` barrel files — import directly from component files
 - Don't use default exports — always use named exports
-
+- Don't use `cloneElement`, context, router-like behavior, or other indirect composition patterns unless explicitly needed
