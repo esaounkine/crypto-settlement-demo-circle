@@ -1,4 +1,4 @@
-import './App.module.css';
+import './Main.module.css';
 import { Liquidity } from '../containers/liquidity/Liquidity.jsx';
 import { ApiKeyInput } from '../containers/settings/ApiKeyInput.jsx';
 import { useMemo } from 'react';
@@ -10,7 +10,7 @@ import { SettingsStorageManager } from '../connectors/StorageManager.js';
 
 const settingsStorageManager = new SettingsStorageManager();
 
-export const App = () => {
+export const Main = () => {
   const [settings, setSettings, updateSettings] = settingsStorageManager.useState();
   const circleConnector = useMemo(() => {
     return new CircleConnector(settings.circleApiKey);
