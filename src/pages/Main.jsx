@@ -1,17 +1,15 @@
-import './Main.module.css';
-import { Liquidity } from '../containers/liquidity/Liquidity.jsx';
-import { ApiKeyInput } from '../containers/settings/ApiKeyInput.jsx';
 import { useMemo } from 'react';
 import { CircleConnector } from '../connectors/circle.js';
+import { SettingsStorageManager } from '../connectors/StorageManager.js';
+import { Settings } from '../containers/settings/Settings.jsx';
+import { Liquidity } from '../containers/liquidity/Liquidity.jsx';
 import { Transfers } from '../containers/transfer/Transfers.jsx';
 import { Payins } from '../containers/payins/Payins.jsx';
-import { Logo } from '../components/logo/Logo.jsx';
-import { SettingsStorageManager } from '../connectors/StorageManager.js';
 
 const settingsStorageManager = new SettingsStorageManager();
 
-export const Main = () => {
-  const [settings, setSettings, updateSettings] = settingsStorageManager.useState();
+export const Main = ({ sectionId }) => {
+  const [settings, , updateSettings] = settingsStorageManager.useState();
   const circleConnector = useMemo(() => {
     return new CircleConnector(settings.circleApiKey);
   }, [settings]);
@@ -20,14 +18,22 @@ export const Main = () => {
     updateSettings({ circleApiKey: apiKey });
   };
 
+  const getSectionComponent = () => {
+    switch (sectionId) {
+      case 'settings':
+        return <Settings settings={settings} onApiKeySet={setApiKey} />;
+      case 'liquidity':
+        return <Liquidity circleConnector={circleConnector} />;
+      case 'transfers':
+        return <Transfers circleConnector={circleConnector} />;
+      case 'payins':
+        return <Payins circleConnector={circleConnector} />;
+      default:
+        return null;
+    }
+  };
 
-  return (<>
-    <main className="container">
-      <Logo />
-      <ApiKeyInput onKeySet={setApiKey} currentValue={settings.circleApiKey} />
-      <Liquidity circleConnector={circleConnector} />
-      <Transfers circleConnector={circleConnector} />
-      <Payins circleConnector={circleConnector} />
-    </main>
-  </>);
+  return <>
+    {getSectionComponent()}
+  </>;
 };
