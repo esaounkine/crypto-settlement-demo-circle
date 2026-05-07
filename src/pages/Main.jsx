@@ -2,9 +2,8 @@ import { useMemo } from 'react';
 import { CachedCircleConnector } from '../connectors/circle.js';
 import { APICacheStorageManager, SettingsStorageManager } from '../connectors/StorageManager.js';
 import { Settings } from '../containers/settings/Settings.jsx';
-import { Transfers } from '../containers/transfer/Transfers.jsx';
-import { Payins } from '../containers/payins/Payins.jsx';
 import { AddressBook } from '../containers/address-book/AddressBook.jsx';
+import { Feed } from '../containers/transaction/Feed.jsx';
 
 export const Main = ({ sectionId, tenant }) => {
   const settingsStorageManager = new SettingsStorageManager(tenant.id);
@@ -28,12 +27,10 @@ export const Main = ({ sectionId, tenant }) => {
           updateSettings={updateSettings}
           circleConnector={circleConnector}
         />;
-      case 'transfers':
-        return <Transfers circleConnector={circleConnector} />;
-      case 'payins':
-        return <Payins circleConnector={circleConnector} />;
       case 'address-book':
         return <AddressBook circleConnector={circleConnector} />;
+      case 'tx-feed':
+        return <Feed circleConnector={circleConnector} />;
       default:
         return null;
     }

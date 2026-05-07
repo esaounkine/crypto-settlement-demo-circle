@@ -63,7 +63,7 @@ export class CircleConnector {
 
     console.log('Fetched wire bank accounts', res);
 
-    return res;
+    return res ?? [];
   };
 
   /**
@@ -169,7 +169,7 @@ export class CircleConnector {
 
     console.log('Fetched wallets', res);
 
-    return res;
+    return res ?? [];
   };
 
   /**
@@ -204,7 +204,7 @@ export class CircleConnector {
 
     console.log('Fetched deposits', res);
 
-    return res;
+    return res ?? [];
   };
 
   /**
@@ -219,7 +219,7 @@ export class CircleConnector {
 
     console.log('Fetched business payouts', res);
 
-    return res;
+    return res ?? [];
   };
 
   /**
@@ -264,7 +264,7 @@ export class CircleConnector {
 
     console.log('Fetched recipients', res);
 
-    return res;
+    return res ?? [];
   };
 
   /**
@@ -331,7 +331,7 @@ export class CircleConnector {
 
     console.log('Fetched transfers', res);
 
-    return res;
+    return res ?? [];
   };
 
   /**
@@ -376,7 +376,7 @@ export class CircleConnector {
 
     console.log('Fetched payouts', res);
 
-    return res;
+    return res ?? [];
   };
 
   /**
@@ -420,7 +420,7 @@ export class CircleConnector {
 
     console.log('Fetched payins', res);
 
-    return res;
+    return res ?? [];
   };
 
   /**

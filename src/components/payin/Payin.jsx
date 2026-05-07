@@ -38,6 +38,7 @@ export const CreatePayinForm = ({ submitForm }) => {
   };
 
   return <>
+    <div className={'form-title'}>Create payment intent</div>
     <form onSubmit={onFormSubmit}>
       <Dropdown id={'currency'} values={['USD', 'EUR']}/>
       <Dropdown id={'settlementCurrency'} values={['USD', 'EUR']}/>

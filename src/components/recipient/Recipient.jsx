@@ -44,7 +44,7 @@ export const AddRecipientForm = ({ submitForm }) => {
 
   return <>
     <form onSubmit={onFormSubmit}>
-      <input type={'text'} id={'tag'} placeholder={'addressTag'} />
+      <input type={'text'} id={'tag'} placeholder={'address tag'} />
       <input type={'text'} id={'address'} placeholder={'address'} />
       <ChainSelect id={'chain'} value={'ETH'} />
       <input type={'text'} id={'nickname'} placeholder={'nickname'} />

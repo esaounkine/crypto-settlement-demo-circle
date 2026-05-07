@@ -30,6 +30,7 @@ export const CreatePayoutForm = ({ recipients, submitForm }) => {
   };
 
   return <>
+    <div className={'form-title'}>Create payout</div>
     <form onSubmit={onFormSubmit}>
       <Dropdown id={'recipientId'} values={recipients.map((r) => ({
         value: r.id,

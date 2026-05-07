@@ -34,7 +34,8 @@ export const AddressBook = ({ circleConnector }) => {
       <a href={'#'} onClick={getRecipientAddresses}>Refresh</a>
     </>}>
 
-      {!showAddRecipientForm ? null : <AddRecipientForm submitForm={createRecipientAddress} />}
+      {!showAddRecipientForm ? null
+        : <AddRecipientForm submitForm={createRecipientAddress} />}
 
       {recipients.map((r, i) =>
         <Recipient key={`recipient-${i}`} onDelete={deleteRecipient} {...r} />)}
