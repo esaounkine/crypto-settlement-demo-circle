@@ -1,7 +1,8 @@
 import { Container, Group } from '../../components/group-container/Container.jsx';
 import styles from './Settings.module.css';
+import { Liquidity } from '../liquidity/Liquidity.jsx';
 
-export const Settings = ({ settings, updateSettings }) => {
+export const Settings = ({ settings, updateSettings, circleConnector }) => {
   const onApiKeyInput = (e) => {
     updateSettings({ circleApiKey: e.target.value });
   };
@@ -20,5 +21,6 @@ export const Settings = ({ settings, updateSettings }) => {
         </form>
       </Group>
     </Container>
+    <Liquidity circleConnector={circleConnector} />
   </>;
 };

@@ -4,7 +4,6 @@ import { Logo } from '../logo/Logo.jsx';
 
 const sections = [
   { id: 'settings', label: 'Settings' },
-  { id: 'liquidity', label: 'Liquidity' },
   { id: 'transfers', label: 'Transfers' },
   { id: 'payins', label: 'Payins' },
 ];
