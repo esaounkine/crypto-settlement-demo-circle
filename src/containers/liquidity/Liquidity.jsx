@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Balance } from '../../components/balance/Balance.jsx';
 import { Wallet } from '../../components/wallet/Wallet.jsx';
 import { BankAccount } from '../../components/bank-account/BankAccount.jsx';
@@ -13,6 +13,14 @@ export const Liquidity = ({ circleConnector }) => {
   const [deposits, setDeposits] = useState([]);
   const [withdrawals, setWithdrawals] = useState([]);
   const [showAddWithdrawalForm, setShowAddWithdrawalForm] = useState(false);
+
+  useEffect(() => {
+    getBalances();
+    getWallets();
+    getBankAccounts();
+    getDeposits();
+    getWithdrawals();
+  }, []);
 
   const getBalances = async () => {
     const res = await circleConnector.getBalances();

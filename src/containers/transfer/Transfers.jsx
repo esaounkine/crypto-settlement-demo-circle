@@ -1,5 +1,5 @@
 import { AddRecipientForm, Recipient } from '../../components/recipient/Recipient.jsx';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { CreatePayoutForm, Payout } from '../../components/payout/Payout.jsx';
 import { Container, Group } from '../../components/group-container/Container.jsx';
 
@@ -8,6 +8,11 @@ export const Transfers = ({ circleConnector }) => {
   const [showAddRecipientForm, setShowAddRecipientForm] = useState(false);
   const [payouts, setPayouts] = useState([]);
   const [showNewPayoutForm, setShowNewPayoutForm] = useState(false);
+
+  useEffect(() => {
+    getRecipientAddresses();
+    getPayouts();
+  }, []);
 
   const getRecipientAddresses = async () => {
     const res = await circleConnector.getRecipientAddresses();

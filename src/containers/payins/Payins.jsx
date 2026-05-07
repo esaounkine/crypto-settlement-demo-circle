@@ -1,10 +1,14 @@
 import { Container, Group } from '../../components/group-container/Container.jsx';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { CreatePayinForm, Payin } from '../../components/payin/Payin.jsx';
 
 export const Payins = ({ circleConnector }) => {
   const [payins, setPayins] = useState([]);
   const [showCreatePayingForm, setShowCreatePayinForm] = useState(false);
+
+  useEffect(() => {
+    getPayins();
+  }, []);
 
   const getPayins = async () => {
     const res = await circleConnector.getPayins();
