@@ -4,6 +4,7 @@ import { APICacheStorageManager, SettingsStorageManager } from '../connectors/St
 import { Settings } from '../containers/settings/Settings.jsx';
 import { Transfers } from '../containers/transfer/Transfers.jsx';
 import { Payins } from '../containers/payins/Payins.jsx';
+import { AddressBook } from '../containers/address-book/AddressBook.jsx';
 
 export const Main = ({ sectionId, tenant }) => {
   const settingsStorageManager = new SettingsStorageManager(tenant.id);
@@ -31,6 +32,8 @@ export const Main = ({ sectionId, tenant }) => {
         return <Transfers circleConnector={circleConnector} />;
       case 'payins':
         return <Payins circleConnector={circleConnector} />;
+      case 'address-book':
+        return <AddressBook circleConnector={circleConnector} />;
       default:
         return null;
     }
