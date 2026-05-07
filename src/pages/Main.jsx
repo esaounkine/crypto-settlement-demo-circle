@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { CircleConnector } from '../connectors/circle.js';
-import { SettingsStorageManager } from '../connectors/StorageManager.js';
+import { CachedCircleConnector } from '../connectors/circle.js';
+import { APICacheStorageManager, SettingsStorageManager } from '../connectors/StorageManager.js';
 import { Settings } from '../containers/settings/Settings.jsx';
 import { Transfers } from '../containers/transfer/Transfers.jsx';
 import { Payins } from '../containers/payins/Payins.jsx';
@@ -11,8 +11,13 @@ export const Main = ({ sectionId, tenant }) => {
   const [settings, updateSettings] = settingsStorageManager.useState();
 
   const circleConnector = useMemo(() => {
-    return new CircleConnector(settings.circleApiKey);
-  }, [settings]);
+    console.log('Creating Circle Connector for tenant', tenant.id);
+
+    return new CachedCircleConnector(
+      settings.circleApiKey,
+      new APICacheStorageManager(tenant.id),
+    );
+  }, [settings, tenant.id]);
 
   const getSectionComponent = () => {
     switch (sectionId) {

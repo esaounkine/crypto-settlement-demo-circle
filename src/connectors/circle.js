@@ -1,5 +1,13 @@
 import { v4 as uuidv4 } from 'uuid';
 
+const queryParamsObjectToString = (queryParams) => {
+  return queryParams
+    ? '?' + Object.entries(queryParams)
+    .toSorted((a, b) => a[0].localeCompare(b[0]))
+    .map(([key, value]) => `${key}=${value}`).join('&')
+    : '';
+};
+
 export class CircleConnector {
   apikey = null;
 
@@ -7,35 +15,36 @@ export class CircleConnector {
     this.apikey = apikey;
   }
 
-  makeRequest = async ({ endpoint, method, queryParams, body }) => {
-    const queryString = queryParams
-      ? Object.entries(queryParams).map(([key, value]) => `${key}=${value}`).join('&')
-      : '';
+  async makeRequest(
+    { endpoint, method, queryParams, body },
+    options = {},
+  ) {
+    const queryString = queryParamsObjectToString(queryParams);
     const bodyString = JSON.stringify(body);
 
-    const response = await fetch(`https://api-sandbox.circle.com${endpoint}?${queryString}`, {
+    const response = await fetch(`https://api-sandbox.circle.com${endpoint}${queryString}`, {
       body: bodyString,
       method,
       headers: {
         'Authorization': `Bearer ${this.apikey}`,
-        'Content-type': 'application/json'
-      }
+        'Content-type': 'application/json',
+      },
     });
 
     const result = await response.json();
 
     return result.data;
-  };
+  }
 
   /**
    * https://developers.circle.com/api-reference/circle-mint/account/list-business-balances
    * @returns {Promise<*>}
    */
-  getBalances = async () => {
+  getBalances = async (options) => {
     const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/balances',
       method: 'GET',
-    });
+    }, options);
 
     console.log('Fetched balances', res);
 
@@ -46,11 +55,11 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/circle-mint/account/list-business-wire-accounts
    * @returns {Promise<void>}
    */
-  getBankAccounts = async () => {
+  getBankAccounts = async (options) => {
     const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/banks/wires',
-      method: 'GET'
-    });
+      method: 'GET',
+    }, options);
 
     console.log('Fetched wire bank accounts', res);
 
@@ -61,7 +70,7 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/circle-mint/account/create-business-wire-account
    * @returns {Promise<void>}
    */
-  linkBankAccount = async ({ accountNumber, routingNumber }) => {
+  linkBankAccount = async ({ accountNumber, routingNumber }, options) => {
     const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/banks/wires',
       method: 'POST',
@@ -76,7 +85,7 @@ export class CircleConnector {
           line1: '100 Money Street',
           postalCode: '01234',
           line2: 'Suite 1',
-          district: 'MA'
+          district: 'MA',
         },
         bankAddress: {
           country: 'US',
@@ -84,10 +93,10 @@ export class CircleConnector {
           city: 'SAN FRANCISCO',
           line1: '100 Money Street',
           line2: 'Suite 1',
-          district: 'CA'
-        }
-      }
-    });
+          district: 'CA',
+        },
+      },
+    }, options);
 
     console.log('Created wire bank account', res);
 
@@ -98,16 +107,19 @@ export class CircleConnector {
    * https://developers.circle.com/circle-mint/quickstart-deposit-via-funds-transfer#3-get-wire-instructions
    * @returns {Promise<void>}
    */
-  getWireInstructions = async ({
-    bankAccountId, currency
-  }) => {
+  getWireInstructions = async (
+    {
+      bankAccountId, currency,
+    },
+    options,
+  ) => {
     const res = await this.makeRequest({
       endpoint: `/v1/businessAccount/banks/wires/${bankAccountId}/instructions`,
       method: 'GET',
       queryParams: {
         currency: currency,
       },
-    });
+    }, options);
 
     console.log('Fetched wire instructions', res);
 
@@ -118,9 +130,12 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/circle-mint/account/create-mock-wire-payment
    * @returns {Promise<void>}
    */
-  mockWirePayment = async ({
-    trackingRef, amount, currency, accountNumber, memo
-  }) => {
+  mockWirePayment = async (
+    {
+      trackingRef, amount, currency, accountNumber, memo,
+    },
+    options,
+  ) => {
     const res = await this.makeRequest({
       endpoint: '/v1/mocks/payments/wire',
       method: 'POST',
@@ -131,11 +146,11 @@ export class CircleConnector {
           currency: currency,
         },
         beneficiaryBank: {
-          accountNumber: accountNumber
+          accountNumber: accountNumber,
         },
-        ...memo && { memo: memo }
-      }
-    });
+        ...memo && { memo: memo },
+      },
+    }, options);
 
     console.log('Mocked wire payment', res);
 
@@ -146,11 +161,11 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/circle-mint/account/get-business-deposit-address
    * @returns {Promise<*>}
    */
-  getWallets = async () => {
+  getWallets = async (options) => {
     const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/wallets/addresses/deposit',
-      method: 'GET'
-    });
+      method: 'GET',
+    }, options);
 
     console.log('Fetched wallets', res);
 
@@ -161,16 +176,16 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/circle-mint/account/create-business-deposit-address
    * @returns {Promise<*>}
    */
-  createWallet = async ({ currency, chain }) => {
+  createWallet = async ({ currency, chain }, options) => {
     const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/wallets/addresses/deposit',
       method: 'POST',
       body: {
         idempotencyKey: uuidv4(),
         currency: currency ?? 'USD',
-        chain: chain ?? 'SOL'
-      }
-    });
+        chain: chain ?? 'SOL',
+      },
+    }, options);
 
     console.log('Created wallet', res);
 
@@ -181,11 +196,11 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/circle-mint/account/list-business-deposits
    * @returns {Promise<void>}
    */
-  getDeposits = async () => {
+  getDeposits = async (options) => {
     const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/deposits',
-      method: 'GET'
-    });
+      method: 'GET',
+    }, options);
 
     console.log('Fetched deposits', res);
 
@@ -196,11 +211,11 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/circle-mint/account/list-business-payouts
    * @returns {Promise<void>}
    */
-  getBusinessPayouts = async () => {
+  getBusinessPayouts = async (options) => {
     const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/payouts',
       method: 'GET',
-    });
+    }, options);
 
     console.log('Fetched business payouts', res);
 
@@ -211,7 +226,10 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/circle-mint/account/create-business-payout
    * @returns {Promise<void>}
    */
-  createBusinessPayout = async ({ bankAccountId, amount, currency, ref }) => {
+  createBusinessPayout = async (
+    { bankAccountId, amount, currency, ref },
+    options,
+  ) => {
     const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/payouts',
       method: 'POST',
@@ -219,15 +237,15 @@ export class CircleConnector {
         idempotencyKey: uuidv4(),
         destination: {
           type: 'wire',
-          id: bankAccountId
+          id: bankAccountId,
         },
         amount: {
           amount: amount,
-          currency: currency
+          currency: currency,
         },
-        customerExternalRef: ref
-      }
-    });
+        customerExternalRef: ref,
+      },
+    }, options);
 
     console.log('Added business payout', res);
 
@@ -238,11 +256,11 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/cpn/managed-payments/address-book/list-address-book-recipients
    * @returns {Promise<void>}
    */
-  getRecipientAddresses = async () => {
+  getRecipientAddresses = async (options) => {
     const res = await this.makeRequest({
       endpoint: '/v1/addressBook/recipients',
-      method: 'GET'
-    });
+      method: 'GET',
+    }, options);
 
     console.log('Fetched recipients', res);
 
@@ -253,7 +271,10 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/cpn/managed-payments/address-book/create-address-book-recipient
    * @returns {Promise<void>}
    */
-  addRecipientAddress = async ({ address, chain, nickname, email, tag, firstName, lastName, businessName }) => {
+  addRecipientAddress = async (
+    { address, chain, nickname, email, tag, firstName, lastName, businessName },
+    options,
+  ) => {
     const res = await this.makeRequest({
       endpoint: '/v1/addressBook/recipients',
       method: 'POST',
@@ -269,11 +290,11 @@ export class CircleConnector {
         ...(businessName || (firstName && lastName)) && {
           identity: {
             type: businessName ? 'business' : 'individual',
-            firstName, lastName, businessName
-          }
-        }
-      }
-    });
+            firstName, lastName, businessName,
+          },
+        },
+      },
+    }, options);
 
     console.log('Added recipient', res);
 
@@ -284,11 +305,14 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/cpn/managed-payments/address-book/delete-address-book-recipient
    * @returns {Promise<void>}
    */
-  deleteRecipient = async ({ id }) => {
+  deleteRecipient = async (
+    { id },
+    options,
+  ) => {
     const res = await this.makeRequest({
       endpoint: `/v1/addressBook/recipients/${id}`,
-      method: 'DELETE'
-    });
+      method: 'DELETE',
+    }, options);
 
     console.log('Deleted recipient', res);
 
@@ -299,11 +323,11 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/circle-mint/account/list-business-transfers
    * @returns {Promise<*>}
    */
-  getTransfers = async () => {
+  getTransfers = async (options) => {
     const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/transfers',
-      method: 'GET'
-    });
+      method: 'GET',
+    }, options);
 
     console.log('Fetched transfers', res);
 
@@ -314,7 +338,10 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/circle-mint/account/create-business-transfer
    * @returns {Promise<void>}
    */
-  createTransfer = async ({ addressId, amount, currency, ref }) => {
+  createTransfer = async (
+    { addressId, amount, currency, ref },
+    options,
+  ) => {
     const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/transfers',
       method: 'POST',
@@ -326,11 +353,11 @@ export class CircleConnector {
         },
         amount: {
           amount: amount,
-          currency: currency
+          currency: currency,
         },
-        customerExternalRef: ref
-      }
-    });
+        customerExternalRef: ref,
+      },
+    }, options);
 
     console.log('Created transfer', res);
 
@@ -341,11 +368,11 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/cpn/managed-payments/payouts/list-payouts
    * @returns {Promise<*>}
    */
-  getPayouts = async () => {
+  getPayouts = async (options) => {
     const res = await this.makeRequest({
       endpoint: '/v1/payouts',
-      method: 'GET'
-    });
+      method: 'GET',
+    }, options);
 
     console.log('Fetched payouts', res);
 
@@ -356,7 +383,10 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/cpn/managed-payments/payouts/create-payout
    * @returns {Promise<*>}
    */
-  createPayout = async ({ recipientId, purpose, amount, currency }) => {
+  createPayout = async (
+    { recipientId, purpose, amount, currency },
+    options,
+  ) => {
     const res = await this.makeRequest({
       endpoint: '/v1/payouts',
       method: 'POST',
@@ -367,11 +397,11 @@ export class CircleConnector {
           id: recipientId,
         },
         amount: {
-          amount, currency
+          amount, currency,
         },
-        purposeOfTransfer: purpose
-      }
-    });
+        purposeOfTransfer: purpose,
+      },
+    }, options);
 
     console.log('Created payout', res);
 
@@ -382,11 +412,11 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/cpn/managed-payments/payment-intents/list-payment-intents
    * @returns {Promise<*>}
    */
-  getPayins = async () => {
+  getPayins = async (options) => {
     const res = await this.makeRequest({
       endpoint: '/v1/paymentIntents',
-      method: 'GET'
-    });
+      method: 'GET',
+    }, options);
 
     console.log('Fetched payins', res);
 
@@ -397,11 +427,14 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/cpn/managed-payments/payment-intents/get-payment-intent
    * @returns {Promise<void>}
    */
-  getPayinDetails = async ({ id }) => {
+  getPayinDetails = async (
+    { id },
+    options,
+  ) => {
     const res = await this.makeRequest({
       endpoint: `/v1/paymentIntents/${id}`,
-      method: 'GET'
-    });
+      method: 'GET',
+    }, options);
 
     console.log('Fetched payin details', res);
 
@@ -412,7 +445,10 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/cpn/managed-payments/payment-intents/create-payment-intent
    * @returns {Promise<*>}
    */
-  createPayin = async ({ currency, settlementCurrency, chain }) => {
+  createPayin = async (
+    { currency, settlementCurrency, chain },
+    options,
+  ) => {
     const res = await this.makeRequest({
       endpoint: '/v1/paymentIntents',
       method: 'POST',
@@ -422,14 +458,149 @@ export class CircleConnector {
         settlementCurrency: settlementCurrency,
         paymentMethods: [{
           type: 'blockchain',
-          chain: chain
+          chain: chain,
         }],
-        type: 'continuous'
-      }
-    });
+        type: 'continuous',
+      },
+    }, options);
 
     console.log('Created payin', res);
 
     return res;
   };
+}
+
+export class CachedCircleConnector extends CircleConnector {
+  constructor(apiKey, storageManager) {
+    super(apiKey);
+    this.storageManager = storageManager;
+    this.ttlMs = 3_600_000; // 1 hour
+  }
+
+  relatedResourceMap = {
+    '/v1/businessAccount/banks/wires':
+      ['/v1/businessAccount/banks/wires'],
+    '/v1/mocks/payments/wire':
+      ['/v1/businessAccount/balances', '/v1/businessAccount/deposits'],
+    '/v1/businessAccount/wallets/addresses/deposit':
+      ['/v1/businessAccount/wallets/addresses/deposit'],
+    '/v1/businessAccount/payouts': ['/v1/businessAccount/payouts', '/v1/businessAccount/balances'],
+    '/v1/addressBook/recipients': ['/v1/addressBook/recipients'],
+    '/v1/businessAccount/transfers': ['/v1/businessAccount/transfers', '/v1/businessAccount/balances'],
+    '/v1/payouts': ['/v1/payouts', '/v1/businessAccount/balances'],
+    '/v1/paymentIntents': ['/v1/paymentIntents'],
+
+  };
+
+  /**
+   * Override makeRequest to add caching logic for GET requests. Cache is keyed by method + endpoint + sorted query params.
+   * Cache entries are invalidated after ttlMs.
+   *
+   * Cache control is passed via the options parameter:
+   * - cache: 'skip' - skip cache even if it exists
+   * - cache: 'stale' - return cached value even if it's stale
+   * - cache: 'only' - only return cached value, never make a network request
+   *
+   * The default cache behavior is to return cached value if it's fresh, otherwise make a network request and update the cache.
+   * @param params {{ endpoint: string, method: string, queryParams: object, body: object }}
+   * @param options {{ cache: 'skip'|'stale'|'only' }}
+   * @returns {Promise<*|null>}
+   */
+  makeRequest = async (params, options = {}) => {
+    const key = `${params.method} ${params.endpoint}${queryParamsObjectToString(params.queryParams)}`;
+    const isGetRequest = params.method.toUpperCase() === 'GET';
+
+    if (isGetRequest && options.cache !== 'skip') {
+      const cached = this._getCached(key);
+
+      if (cached) {
+        console.log(`Cache hit for ${key}`);
+
+        if (options.cache === 'stale'
+          || !cached.timestamp
+          || (Date.now() - cached.timestamp < this.ttlMs)) {
+          console.log(`Cache valid for ${key} or stale cache allowed, returning cached value...`, cached);
+
+          return cached.data;
+        }
+
+        console.log(`Cache expired for ${key}`);
+
+        this._invalidate(key);
+
+        return null;
+      }
+
+      console.log(`Cache miss for ${key}`);
+    } else {
+      console.log(`Cache skipped for ${key} and method ${params.method}`);
+    }
+
+    if (isGetRequest && options.cache === 'only') {
+      console.log(`Cache only requested for ${key} and method ${params.method} but no cache entry found`);
+
+      return null;
+    }
+
+    const data = await super.makeRequest(params, options);
+
+    this._setCache(key, data);
+
+    if (['POST', 'DELETE'].includes(params.method.toUpperCase())) {
+      const relatedEndpoints = this._findRelatedEndpoints(params.endpoint);
+
+      relatedEndpoints.forEach(relatedEndpoint => {
+        const relatedKeyPrefix = `GET ${relatedEndpoint}`;
+        const cache = this.storageManager.get();
+
+        Object.keys(cache)
+          .filter(k => k.startsWith(relatedKeyPrefix))
+          .forEach(k => this._invalidate(k))
+      });
+    }
+
+    return data;
+  };
+
+  _findRelatedEndpoints(endpoint) {
+    // Exact match first
+    if (this.relatedResourceMap[endpoint]) {
+      return this.relatedResourceMap[endpoint];
+    }
+    // Prefix match for dynamic endpoints (e.g. /v1/addressBook/recipients/abc123 → /v1/addressBook/recipients)
+    for (const [mapKey, related] of Object.entries(this.relatedResourceMap)) {
+      if (endpoint.startsWith(mapKey + '/')) {
+        return related;
+      }
+    }
+    return [];
+  }
+
+  _getCached(key) {
+    const cache = this.storageManager.get() ?? {};
+
+    const entry = cache[key];
+
+    if (!entry) {
+      return null;
+    }
+
+    return entry;
+  }
+
+  _setCache(key, data) {
+    const cache = this.storageManager.get() ?? {};
+
+    cache[key] = { data, timestamp: Date.now() };
+
+    this.storageManager.set(cache);
+  }
+
+  _invalidate(key) {
+    const cache = this.storageManager.get() ?? {};
+
+    delete cache[key];
+
+    this.storageManager.set(cache);
+  }
 }

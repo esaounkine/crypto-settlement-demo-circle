@@ -67,3 +67,9 @@ export class TenantSelectionStorageManager extends StorageManager {
     super('crypto-demo-tenant-v1.0');
   }
 }
+
+export class APICacheStorageManager extends StorageManager {
+  constructor(tenantId) {
+    super(`crypto-demo-${tenantId}-api-cache-v1.0`);
+  }
+}

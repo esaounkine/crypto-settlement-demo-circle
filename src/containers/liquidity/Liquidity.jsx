@@ -25,7 +25,7 @@ export const Liquidity = ({ circleConnector }) => {
   const getBalances = async () => {
     const res = await circleConnector.getBalances();
 
-    setBalances(res.available);
+    setBalances(res?.available);
   };
 
   const getWallets = async () => {
