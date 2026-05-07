@@ -48,7 +48,7 @@ export class CircleConnector {
 
     console.log('Fetched balances', res);
 
-    return res;
+    return res ?? { available: [], unsettled: [] };
   };
 
   /**
@@ -555,7 +555,7 @@ export class CachedCircleConnector extends CircleConnector {
 
         Object.keys(cache)
           .filter(k => k.startsWith(relatedKeyPrefix))
-          .forEach(k => this._invalidate(k))
+          .forEach(k => this._invalidate(k));
       });
     }
 

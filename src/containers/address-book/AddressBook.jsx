@@ -10,8 +10,8 @@ export const AddressBook = ({ circleConnector }) => {
     getRecipientAddresses();
   }, []);
 
-  const getRecipientAddresses = async () => {
-    const res = await circleConnector.getRecipientAddresses();
+  const getRecipientAddresses = async (options = {}) => {
+    const res = await circleConnector.getRecipientAddresses(options);
 
     setRecipients(res);
   };
@@ -31,7 +31,7 @@ export const AddressBook = ({ circleConnector }) => {
   return <>
     <Group title={'Recipients'} controls={<>
       <a href={'#'} onClick={() => setShowAddRecipientForm(!showAddRecipientForm)}>Add</a>
-      <a href={'#'} onClick={getRecipientAddresses}>Refresh</a>
+      <a href={'#'} onClick={() => getRecipientAddresses({ cache: 'skip' })}>Refresh</a>
     </>}>
 
       {!showAddRecipientForm ? null

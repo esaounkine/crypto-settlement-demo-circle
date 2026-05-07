@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Balance } from '../../components/balance/Balance.jsx';
-import { Wallet } from '../../components/wallet/Wallet.jsx';
+import { CreateWalletForm, Wallet } from '../../components/wallet/Wallet.jsx';
 import { BankAccount } from '../../components/bank-account/BankAccount.jsx';
 import { Container, Group } from '../../components/group-container/Container.jsx';
 import { Deposit } from '../../components/deposit/Deposit.jsx';
@@ -13,6 +13,7 @@ export const Liquidity = ({ circleConnector }) => {
   const [deposits, setDeposits] = useState([]);
   const [withdrawals, setWithdrawals] = useState([]);
   const [showAddWithdrawalForm, setShowAddWithdrawalForm] = useState(false);
+  const [showAddWalletForm, setShowAddWalletForm] = useState(false);
 
   useEffect(() => {
     getBalances();
@@ -22,20 +23,26 @@ export const Liquidity = ({ circleConnector }) => {
     getWithdrawals();
   }, []);
 
-  const getBalances = async () => {
-    const res = await circleConnector.getBalances();
+  const getBalances = async (options = {}) => {
+    const res = await circleConnector.getBalances(options);
 
     setBalances(res?.available);
   };
 
-  const getWallets = async () => {
-    const res = await circleConnector.getWallets();
+  const getWallets = async (options = {}) => {
+    const res = await circleConnector.getWallets(options);
 
     setWallets(res);
   };
 
-  const getBankAccounts = async () => {
-    const res = await circleConnector.getBankAccounts();
+  const addWallet = async (formData) => {
+    await circleConnector.createWallet(formData);
+
+    await getWallets();
+  };
+
+  const getBankAccounts = async (options = {}) => {
+    const res = await circleConnector.getBankAccounts(options);
 
     setBankAccounts(res);
   };
@@ -44,14 +51,14 @@ export const Liquidity = ({ circleConnector }) => {
     return getBalances();
   };
 
-  const getDeposits = async () => {
-    const res = await circleConnector.getDeposits();
+  const getDeposits = async (options = {}) => {
+    const res = await circleConnector.getDeposits(options);
 
     setDeposits(res);
   };
 
-  const getWithdrawals = async () => {
-    const res = await circleConnector.getBusinessPayouts();
+  const getWithdrawals = async (options = {}) => {
+    const res = await circleConnector.getBusinessPayouts(options);
 
     setWithdrawals(res);
   };
@@ -65,46 +72,56 @@ export const Liquidity = ({ circleConnector }) => {
   return (<>
     <Container title={'Liquidity'}>
       <Group title={'Balances'} controls={<>
-        <a href={'#'} onClick={getBalances}>Refresh</a>
+        <a href={'#'} onClick={() => getBalances({ cache: 'skip' })}>Refresh</a>
       </>}>
         {balances.map((b, i) =>
-          <Balance key={`balance-${i}`} currency={b.currency} value={b.amount}/>)}
+          <Balance key={`balance-${i}`} currency={b.currency} value={b.amount} />)}
       </Group>
 
       <Group title={'Wallets'} controls={<>
         <a href={'https://faucet.circle.com/'}>Faucet</a>
-        <a href={'#'} onClick={getWallets}>Refresh</a>
+        <a href={'#'} onClick={() => setShowAddWalletForm(!showAddWalletForm)}>Add</a>
+        <a href={'#'} onClick={() => getWallets({ cache: 'skip' })}>Refresh</a>
       </>}>
+
+        {!showAddWalletForm ? null :
+          <CreateWalletForm submitForm={addWallet} />}
+
         {wallets.map((w, i) =>
-          <Wallet key={`wallet-${i}`} chain={w.chain} currency={w.currency} address={w.address}/>)}
+          <Wallet key={`wallet-${i}`}
+                  chain={w.chain}
+                  currency={w.currency}
+                  address={w.address} />)}
       </Group>
 
       <Group title={'Bank accounts'} controls={<>
-        <a href={'#'} onClick={getBankAccounts}>Refresh</a>
+        <a href={'#'} onClick={() => getBankAccounts({ cache: 'skip' })}>Refresh</a>
       </>}>
         {bankAccounts.map((a, i) =>
           <BankAccount key={`account-${i}`} {...a} onDepositComplete={onBankDeposit}
-                       circleConnector={circleConnector}/>)}
+                       circleConnector={circleConnector} />)}
       </Group>
 
       <Group title={'Deposits'} controls={<>
-        <a href={'#'} onClick={getDeposits}>Refresh</a>
+        <a href={'#'} onClick={() => getDeposits({ cache: 'skip' })}>Refresh</a>
       </>}>
 
         {deposits.map((d, i) =>
-          <Deposit key={`deposit-${i}`} {...d}/>)}
+          <Deposit key={`deposit-${i}`} {...d} />)}
       </Group>
 
       <Group title={'Withdrawals'} controls={<>
         <a href={'#'} onClick={() => setShowAddWithdrawalForm(!showAddWithdrawalForm)}>Add</a>
-        <a href={'#'} onClick={getWithdrawals}>Refresh</a>
+        <a href={'#'} onClick={() => getWithdrawals({ cache: 'skip' })}>Refresh</a>
       </>}>
 
-        {!showAddWithdrawalForm ? null :
-          <AddWithdrawalForm submitForm={createWithdrawal} bankAccounts={bankAccounts}/>}
+        {!showAddWithdrawalForm ? null
+          : <AddWithdrawalForm
+            submitForm={createWithdrawal}
+            bankAccounts={bankAccounts} />}
 
         {withdrawals.map((d, i) =>
-          <Withdrawal key={`withdrawal-${i}`} {...d}/>)}
+          <Withdrawal key={`withdrawal-${i}`} {...d} />)}
       </Group>
     </Container>
   </>);

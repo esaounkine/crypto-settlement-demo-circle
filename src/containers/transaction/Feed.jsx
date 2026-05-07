@@ -13,14 +13,14 @@ export const Feed = ({ circleConnector }) => {
     refreshFeed();
   }, []);
 
-  const refreshFeed = async () => {
-    getPayins();
-    getPayouts();
-    getRecipients();
+  const refreshFeed = async (options = {}) => {
+    getPayins(options);
+    getPayouts(options);
+    getRecipients(options);
   };
 
-  const getPayins = async () => {
-    const res = await circleConnector.getPayins();
+  const getPayins = async (options = {}) => {
+    const res = await circleConnector.getPayins(options);
 
     setPayins(res);
   };
@@ -31,8 +31,8 @@ export const Feed = ({ circleConnector }) => {
     await getPayins();
   };
 
-  const getPayouts = async () => {
-    const res = await circleConnector.getPayouts();
+  const getPayouts = async (options = {}) => {
+    const res = await circleConnector.getPayouts(options);
 
     setPayouts(res);
   };
@@ -43,15 +43,15 @@ export const Feed = ({ circleConnector }) => {
     await getPayouts();
   };
 
-  const getRecipients = async () => {
-    const res = await circleConnector.getRecipientAddresses();
+  const getRecipients = async (options = {}) => {
+    const res = await circleConnector.getRecipientAddresses(options);
 
     setRecipients(res);
   };
 
   return <>
     <div>
-      <a href={'#'} onClick={getPayins}>Refresh feed</a>
+      <a href={'#'} onClick={() => refreshFeed({ cache: 'skip' })}>Refresh feed</a>
     </div>
     <div>
       <a href={'#'}
