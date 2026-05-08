@@ -1,10 +1,17 @@
 .Container {
   height: 30pt;
   max-height: 50pt;
-  min-width: 100pt;
-  width: 150pt;
+  width: 100pt;
   background-size: contain;
   background-position-y: center;
   background-image: url('/img/logo.png');
   margin: 10pt;
+}
+
+@media (max-width: 500pt) {
+  .Container {
+    min-width: 50pt;
+    max-width: 75pt;
+    height: 20pt;
+  }
 }
