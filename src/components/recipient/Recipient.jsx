@@ -23,7 +23,7 @@ export const Recipient = ({ id, address, status, chain, metadata, identity, onDe
           <div>{statusPict(status)}</div>
           <div>
             {!metadata ? null :
-              <div>{metadata.nickname} {metadata.email}</div>
+              <div>{metadata.nickname} · {metadata.email}</div>
             }
           </div>
         </div>
