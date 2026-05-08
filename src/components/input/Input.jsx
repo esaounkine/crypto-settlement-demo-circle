@@ -14,7 +14,7 @@ export const Input = (
                  className={styles.Input}
                  value={value}
                  id={id}
-                 onChange={e => onChange(e.target.value)}
+                 onChange={e => onChange && onChange(e.target.value)}
                  placeholder={_label}
                  {...rest} />}
     </div>

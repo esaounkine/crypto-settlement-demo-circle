@@ -2,6 +2,7 @@ import styles from './Recipient.module.css';
 import { ChainSelect } from '../chain-select/ChainSelect.jsx';
 import { ActionButton } from '../button/ActionButton.jsx';
 import { keywordToPictFn } from '../../util/react-util.jsx';
+import { Input } from '../input/Input.jsx';
 
 export const Recipient = ({ id, address, status, chain, metadata, identity, onDelete }) => {
   const statusPict = keywordToPictFn({
@@ -60,13 +61,15 @@ export const AddRecipientForm = ({ submitForm }) => {
 
   return <>
     <form onSubmit={onFormSubmit}>
-      <input type={'text'} id={'address'} placeholder={'address'} />
-      <ChainSelect id={'chain'} />
-      <input type={'text'} id={'nickname'} placeholder={'nickname'} />
-      <input type={'text'} id={'email'} placeholder={'email'} />
-      <input type={'text'} id={'firstName'} placeholder={'first name'} />
-      <input type={'text'} id={'lastName'} placeholder={'last name'} />
-      <input type={'text'} id={'businessName'} placeholder={'business name'} />
+      <Input id={'address'} label={'address'} />
+      <Input id={'chain'} label={'chain'}>
+        <ChainSelect id={'chain'} />
+      </Input>
+      <Input id={'nickname'} label={'nickname'} />
+      <Input id={'email'} label={'email'} />
+      <Input id={'firstName'} label={'first name'} />
+      <Input id={'lastName'} label={'last name'} />
+      <Input id={'businessName'} label={'business name'} />
       <input type={'submit'} value={'Submit'} />
     </form>
   </>;
