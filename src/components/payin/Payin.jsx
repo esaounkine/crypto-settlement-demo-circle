@@ -1,10 +1,18 @@
 import styles from './Payin.module.css';
 import { Dropdown } from '../dropdown/Dropdown.jsx';
 import { ChainSelect } from '../chain-select/ChainSelect.jsx';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export const Payin = ({ circleConnector, ...t }) => {
   const [details, setDetails] = useState(t);
+
+  useEffect(() => {
+    if (!details.paymentMethods?.[0]?.address) {
+      console.log('Payin address is missing - getting details for payin', t.id);
+
+      getDetails(t.id);
+    }
+  }, []);
 
   const getDetails = async (id) => {
     const res = await circleConnector.getPayinDetails({ id });
@@ -18,9 +26,6 @@ export const Payin = ({ circleConnector, ...t }) => {
       <div>{details.paymentMethods[0].address}</div>
       <div>Paid: {t.amountPaid.amount} {t.amountPaid.currency}</div>
       <div>Refunded: {t.amountRefunded.amount} {t.amountRefunded.currency}</div>
-      <div>
-        <a href={'#'} onClick={() => getDetails(t.id)}>Show address</a>
-      </div>
     </div>
   </>;
 };
@@ -38,12 +43,11 @@ export const CreatePayinForm = ({ submitForm }) => {
   };
 
   return <>
-    <div className={'form-title'}>Create payment intent</div>
     <form onSubmit={onFormSubmit}>
-      <Dropdown id={'currency'} values={['USD', 'EUR']}/>
-      <Dropdown id={'settlementCurrency'} values={['USD', 'EUR']}/>
-      <ChainSelect id={'chain'}/>
-      <input type={'submit'} value={'Submit'}/>
+      <Dropdown id={'currency'} values={['USD', 'EUR']} />
+      <Dropdown id={'settlementCurrency'} values={['USD', 'EUR']} />
+      <ChainSelect id={'chain'} />
+      <input type={'submit'} value={'Submit'} />
     </form>
   </>;
 };
