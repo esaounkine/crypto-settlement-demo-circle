@@ -1,10 +1,17 @@
 import styles from './Payout.module.css';
 import { Dropdown } from '../dropdown/Dropdown.jsx';
+import { keywordToPictFn } from '../../util/react-util.jsx';
 
 export const Payout = (t) => {
+  const statusPict = keywordToPictFn({
+    'success': 'check',
+    'pending': 'hourglass-half',
+    'failed': 'times',
+  });
+
   return <>
     <div className={styles.Container}>
-      <div>{t.status}</div>
+      <div>{statusPict(t.status)}</div>
       <div>{t.id}</div>
       <div>Destination {t.destination.type}:{t.destination.id}</div>
       <div>{!t.destination.chain ? null : `${t.destination.chain} /`} {t.destination.address}</div>
