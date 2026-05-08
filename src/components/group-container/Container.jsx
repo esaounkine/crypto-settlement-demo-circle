@@ -1,4 +1,5 @@
 import styles from './Container.module.css';
+import { classes } from '../../util/utils.js';
 
 export const Container = ({ title, children }) => {
   return <>
@@ -14,10 +15,22 @@ export const Group = ({ title, children, controls }) => {
   return <>
     <div className={styles.Group}>
       <div className={styles.Subtitle}>{title}</div>
-      <div className={styles.GroupControls}>
+      <GroupControls className={styles.Controls}>
         {controls}
-      </div>
+      </GroupControls>
 
+      {children}
+    </div>
+  </>;
+};
+
+export const GroupControls = ({ children, className, anchor = 'left' }) => {
+  return <>
+    <div className={classes(
+      styles.GroupControls,
+      anchor === 'right' ? styles.Right : null,
+      className,
+    )}>
       {children}
     </div>
   </>;

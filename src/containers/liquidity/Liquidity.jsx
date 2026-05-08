@@ -5,6 +5,7 @@ import { BankAccount } from '../../components/bank-account/BankAccount.jsx';
 import { Container, Group } from '../../components/group-container/Container.jsx';
 import { Deposit } from '../../components/deposit/Deposit.jsx';
 import { AddWithdrawalForm, Withdrawal } from '../../components/withdrawal/Withdrawal.jsx';
+import { ActionButton } from '../../components/button/ActionButton.jsx';
 
 export const Liquidity = ({ circleConnector }) => {
   const [balances, setBalances] = useState([]);
@@ -72,7 +73,9 @@ export const Liquidity = ({ circleConnector }) => {
   return (<>
     <Container title={'Liquidity'}>
       <Group title={'Balances'} controls={<>
-        <a href={'#'} onClick={() => getBalances({ cache: 'skip' })}>Refresh</a>
+        <ActionButton label={'Refresh'}
+                      icon={'refresh'}
+                      onClick={() => getBalances({ cache: 'skip' })} />
       </>}>
         {balances.map((b, i) =>
           <Balance key={`balance-${i}`} currency={b.currency} value={b.amount} />)}
@@ -80,8 +83,12 @@ export const Liquidity = ({ circleConnector }) => {
 
       <Group title={'Wallets'} controls={<>
         <a href={'https://faucet.circle.com/'}>Faucet</a>
-        <a href={'#'} onClick={() => setShowAddWalletForm(!showAddWalletForm)}>Add</a>
-        <a href={'#'} onClick={() => getWallets({ cache: 'skip' })}>Refresh</a>
+        <ActionButton label={'Add'}
+                      icon={'plus'}
+                      onClick={() => setShowAddWalletForm(!showAddWalletForm)}/>
+        <ActionButton label={'Refresh'}
+                      icon={'refresh'}
+                      onClick={() => getWallets({ cache: 'skip' })}/>
       </>}>
 
         {!showAddWalletForm ? null :
@@ -95,7 +102,9 @@ export const Liquidity = ({ circleConnector }) => {
       </Group>
 
       <Group title={'Bank accounts'} controls={<>
-        <a href={'#'} onClick={() => getBankAccounts({ cache: 'skip' })}>Refresh</a>
+        <ActionButton label={'Refresh'}
+                      icon={'refresh'}
+                      onClick={() => getBankAccounts({ cache: 'skip' })} />
       </>}>
         {bankAccounts.map((a, i) =>
           <BankAccount key={`account-${i}`} {...a} onDepositComplete={onBankDeposit}
@@ -103,7 +112,9 @@ export const Liquidity = ({ circleConnector }) => {
       </Group>
 
       <Group title={'Deposits'} controls={<>
-        <a href={'#'} onClick={() => getDeposits({ cache: 'skip' })}>Refresh</a>
+        <ActionButton label={'Refresh'}
+                      icon={'refresh'}
+                      onClick={() => getDeposits({ cache: 'skip' })}/>
       </>}>
 
         {deposits.map((d, i) =>
@@ -111,8 +122,12 @@ export const Liquidity = ({ circleConnector }) => {
       </Group>
 
       <Group title={'Withdrawals'} controls={<>
-        <a href={'#'} onClick={() => setShowAddWithdrawalForm(!showAddWithdrawalForm)}>Add</a>
-        <a href={'#'} onClick={() => getWithdrawals({ cache: 'skip' })}>Refresh</a>
+        <ActionButton label={'Add'}
+                      icon={'plus'}
+                      onClick={() => setShowAddWithdrawalForm(!showAddWithdrawalForm)}/>
+        <ActionButton label={'Refresh'}
+                      icon={'refresh'}
+                      onClick={() => getWithdrawals({ cache: 'skip' })}/>
       </>}>
 
         {!showAddWithdrawalForm ? null

@@ -1,5 +1,6 @@
 import styles from './Recipient.module.css';
 import { ChainSelect } from '../chain-select/ChainSelect.jsx';
+import { ActionButton } from '../button/ActionButton.jsx';
 
 export const Recipient = ({ id, addressTag, address, status, chain, metadata, identity, onDelete }) => {
   return <>
@@ -23,8 +24,10 @@ export const Recipient = ({ id, addressTag, address, status, chain, metadata, id
           </div>
         </div>
       </div>
-      <div>
-        <a href={'#'} onClick={() => onDelete({ id })}>delete</a>
+      <div className={styles.Controls}>
+        <ActionButton label={'Delete'}
+                      icon={'trash'}
+                      onClick={() => onDelete({ id })}/>
       </div>
     </div>
   </>;

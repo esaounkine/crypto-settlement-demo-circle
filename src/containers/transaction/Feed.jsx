@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { CreatePayinForm, Payin } from '../../components/payin/Payin.jsx';
 import { CreatePayoutForm, Payout } from '../../components/payout/Payout.jsx';
+import { ActionButton } from '../../components/button/ActionButton.jsx';
+import { GroupControls } from '../../components/group-container/Container.jsx';
 
 export const Feed = ({ circleConnector }) => {
   const [payins, setPayins] = useState([]);
@@ -50,20 +52,17 @@ export const Feed = ({ circleConnector }) => {
   };
 
   return <>
-    <div>
-      <a href={'#'} onClick={() => refreshFeed({ cache: 'skip' })}>Refresh feed</a>
-    </div>
-    <div>
-      <a href={'#'}
-         onClick={() => setShowCreatePayinForm(!showCreatePayingForm)}>
-        New payment intent
-      </a>
-    </div>
-    <div>
-      <a href={'#'} onClick={() => setShowNewPayoutForm(!showNewPayoutForm)}>
-        New payout
-      </a>
-    </div>
+    <GroupControls>
+      <ActionButton label={'Refresh feed'}
+                    icon={'refresh'}
+                    onClick={() => refreshFeed({ cache: 'skip' })} />
+      <ActionButton text={'Receive payment'}
+                    icon={'download'}
+                    onClick={() => setShowCreatePayinForm(!showCreatePayingForm)} />
+      <ActionButton text={'Send payment'}
+                    icon={'upload'}
+                    onClick={() => setShowNewPayoutForm(!showNewPayoutForm)} />
+    </GroupControls>
 
     {!showCreatePayingForm ? null
       : <CreatePayinForm submitForm={createPayin} />}
