@@ -31,6 +31,10 @@ export class CircleConnector {
       },
     });
 
+    if (method === 'DELETE') {
+      return null;
+    }
+
     const result = await response.json();
 
     return result.data;
