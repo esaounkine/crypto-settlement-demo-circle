@@ -3,7 +3,7 @@ import { CachedCircleConnector } from '../connectors/circle.js';
 import { APICacheStorageManager, SettingsStorageManager } from '../connectors/StorageManager.js';
 import { Settings } from '../containers/settings/Settings.jsx';
 import { AddressBook } from '../containers/address-book/AddressBook.jsx';
-import { Feed } from '../containers/transaction/Feed.jsx';
+import { ReceiveFlow } from '../containers/flow/ReceiveFlow.jsx';
 import { SendFlow } from '../containers/flow/SendFlow.jsx';
 
 export const Main = ({ sectionId, tenant }) => {
@@ -30,8 +30,8 @@ export const Main = ({ sectionId, tenant }) => {
         />;
       case 'address-book':
         return <AddressBook circleConnector={circleConnector} />;
-      case 'tx-feed':
-        return <Feed circleConnector={circleConnector} />;
+      case 'receive':
+        return <ReceiveFlow circleConnector={circleConnector} />;
       case 'send':
         return <SendFlow circleConnector={circleConnector} />;
       default:

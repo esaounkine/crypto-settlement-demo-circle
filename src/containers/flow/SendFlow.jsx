@@ -6,15 +6,21 @@ import { Deposit } from '../../components/deposit/Deposit.jsx';
 import { TopUpDetails } from '../requisites/TopUpDetails.jsx';
 import { Balance } from '../../components/balance/Balance.jsx';
 import { Dialog } from '../../components/popover/Dialog.jsx';
+import { CreatePayoutForm, Payout } from '../../components/payout/Payout.jsx';
 
 export const SendFlow = ({ circleConnector }) => {
   const [balances, setBalances] = useState([]);
   const [deposits, setDeposits] = useState([]);
   const [showTopUpDetails, setShowTopUpDetails] = useState(false);
+  const [recipients, setRecipients] = useState([]);
+  const [showNewPayoutForm, setShowNewPayoutForm] = useState(false);
+  const [payouts, setPayouts] = useState([]);
 
   useEffect(() => {
     getBalances();
     getDeposits();
+    getRecipients();
+    getPayouts();
   }, []);
 
   const getBalances = async (options = {}) => {
@@ -37,45 +43,89 @@ export const SendFlow = ({ circleConnector }) => {
     setShowTopUpDetails(!showTopUpDetails);
   };
 
-  return (
-    <div className={styles.Container}>
-      {!showTopUpDetails ? null
-        : <Dialog onClose={toggleTopUp} title={'Top Up'}>
-          <TopUpDetails circleConnector={circleConnector}
-                        onBankDeposit={onBankDeposit} />
-        </Dialog>
-      }
+  const getPayouts = async (options = {}) => {
+    const res = await circleConnector.getPayouts(options);
 
-      <Group title={'Deposits'}
-             collapsed={true}
-             controls={<>
-               <ActionButton label={'Refresh'}
-                             icon={'refresh'}
-                             onClick={() => getDeposits({ cache: 'skip' })} />
-             </>}>
+    setPayouts(res);
+  };
 
-        {deposits.map((d, i) =>
-          <Deposit key={`deposit-${i}`} {...d} />)}
-      </Group>
+  const getRecipients = async (options = {}) => {
+    const res = await circleConnector.getRecipientAddresses(options);
 
-      <Group title={'Balances'}
-             collapsed={true}
-             controls={<>
-               <ActionButton label={'Top up'}
-                             icon={'plus'}
-                             onClick={toggleTopUp} />
-               <ActionButton label={'Refresh'}
-                             icon={'refresh'}
-                             onClick={() => getBalances({ cache: 'skip' })} />
-             </>}
-             condensedView={<>
-               {balances.map((b, i) =>
-                 <Balance key={`balance-${i}`} currency={b.currency} value={b.amount} />)}
-             </>}
-      >
-        {balances.map((b, i) =>
-          <Balance key={`balance-${i}`} currency={b.currency} value={b.amount} />)}
-      </Group>
-    </div>
-  );
+    setRecipients(res);
+  };
+
+  const toggleCreatePayoutForm = () => {
+    setShowNewPayoutForm(!showNewPayoutForm);
+  };
+
+  const createPayout = async (formData) => {
+    await circleConnector.createPayout(formData);
+
+    toggleCreatePayoutForm();
+
+    await getPayouts();
+  };
+
+  return showNewPayoutForm
+    ? <Dialog onClose={toggleCreatePayoutForm}
+              title={'Create payout'}>
+      <CreatePayoutForm recipients={recipients} submitForm={createPayout} />
+    </Dialog> : <>
+      <div className={styles.Container}>
+        {!showTopUpDetails ? null
+          : <Dialog onClose={toggleTopUp} title={'Top Up'}>
+            <TopUpDetails circleConnector={circleConnector}
+                          onBankDeposit={onBankDeposit} />
+          </Dialog>
+        }
+
+        <Group title={'Deposits'}
+               collapsed={true}
+               controls={<>
+                 <ActionButton label={'Refresh'}
+                               icon={'refresh'}
+                               onClick={() => getDeposits({ cache: 'skip' })} />
+               </>}>
+
+          {deposits.map((d, i) =>
+            <Deposit key={`deposit-${i}`} {...d} />)}
+        </Group>
+
+        <Group title={'Balances'}
+               collapsed={true}
+               controls={<>
+                 <ActionButton label={'Top up'}
+                               icon={'plus'}
+                               onClick={toggleTopUp} />
+                 <ActionButton label={'Refresh'}
+                               icon={'refresh'}
+                               onClick={() => getBalances({ cache: 'skip' })} />
+               </>}
+               condensedView={<>
+                 {balances.map((b, i) =>
+                   <Balance key={`balance-${i}`} currency={b.currency} value={b.amount} />)}
+               </>}
+        >
+          {balances.map((b, i) =>
+            <Balance key={`balance-${i}`} currency={b.currency} value={b.amount} />)}
+        </Group>
+
+        <Group title={'Payouts'}
+               collapsed={true}
+               controls={<>
+                 <ActionButton text={'Send payment'}
+                               icon={'upload'}
+                               onClick={toggleCreatePayoutForm} />
+                 <ActionButton label={'Refresh'}
+                               icon={'refresh'}
+                               onClick={() => getPayouts({ cache: 'skip' })} />
+               </>}>
+
+
+          {payouts.map((t, i) =>
+            <Payout key={`payout-${i}`} {...t} />)}
+        </Group>
+      </div>
+    </>;
 };

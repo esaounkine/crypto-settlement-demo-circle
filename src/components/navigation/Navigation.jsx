@@ -5,8 +5,8 @@ import { Logo } from '../logo/Logo.jsx';
 const sections = [
   { id: 'settings', label: 'Settings' },
   { id: 'address-book', label: 'Address Book' },
-  { id: 'tx-feed', label: 'Transactions' },
   { id: 'send', label: 'Send' },
+  { id: 'receive', label: 'Receive' },
 ];
 
 export const Navigation = ({ selectedSectionId, onSectionSelect }) => {
