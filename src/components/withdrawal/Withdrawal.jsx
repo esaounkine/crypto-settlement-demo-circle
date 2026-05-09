@@ -1,10 +1,17 @@
 import styles from './Withdrawal.module.css';
 import { Dropdown } from '../dropdown/Dropdown.jsx';
+import { keywordToPictFn } from '../../util/react-util.jsx';
 
 export const Withdrawal = (w) => {
+  const statusPict = keywordToPictFn({
+    'complete': 'check',
+    'pending': 'hourglass-half',
+    'failed': 'times',
+  });
+
   return <>
     <div className={styles.Container}>
-      <div>{w.status}</div>
+      <div>{statusPict(w.status)}</div>
       <div>{w.amount.amount} {w.amount.currency}</div>
       <div>{w.destination.type}:{w.destination.id}</div>
     </div>

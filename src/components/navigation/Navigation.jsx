@@ -6,6 +6,7 @@ const sections = [
   { id: 'settings', label: 'Settings' },
   { id: 'address-book', label: 'Address Book' },
   { id: 'tx-feed', label: 'Transactions' },
+  { id: 'send', label: 'Send' },
 ];
 
 export const Navigation = ({ selectedSectionId, onSectionSelect }) => {

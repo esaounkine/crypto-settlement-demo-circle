@@ -6,13 +6,11 @@
 .Group {
     position: relative;
     margin: 5px 0;
-    border-top: 1pt dashed darkgray;
+    /*border-top: 1pt dashed darkgray;*/
 }
 
 .Group .Controls {
-    position: absolute;
-    top: 0;
-    right: 0;
+    justify-self: end;
 }
 
 .GroupControls {
@@ -31,7 +29,22 @@
     font-weight: 650;
 }
 
+.Header {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(211, 211, 211, 0.35);
+    padding: 5pt;
+    cursor: pointer;
+}
+
 .Subtitle {
     font-size: 1.1rem;
     font-weight: 500;
+}
+
+.Subtitle * {
+    margin: 0 5pt;
 }

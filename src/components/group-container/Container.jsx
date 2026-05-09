@@ -1,5 +1,6 @@
 import styles from './Container.module.css';
 import { classes } from '../../util/utils.js';
+import { useState } from 'react';
 
 export const Container = ({ title, children }) => {
   return <>
@@ -11,15 +12,42 @@ export const Container = ({ title, children }) => {
   </>;
 };
 
-export const Group = ({ title, children, controls }) => {
+export const Group = (
+  {
+    title,
+    children,
+    controls,
+    condensedView = null,
+    collapsed = false,
+    expandable = true,
+  },
+) => {
+  const [isCollapsed, setCollapsed] = useState(collapsed);
+
+  const toggleState = () => {
+    if (expandable) {
+      setCollapsed(!isCollapsed);
+    }
+  };
+
   return <>
     <div className={styles.Group}>
-      <div className={styles.Subtitle}>{title}</div>
-      <GroupControls className={styles.Controls}>
-        {controls}
-      </GroupControls>
+      <div className={styles.Header}>
+        <div className={styles.Subtitle} onClick={toggleState}>
+          {!expandable ? null
+            : <i className={`fa fa-${isCollapsed ? 'angle-down' : 'angle-up'}`} aria-hidden="true"></i>}
 
-      {children}
+          <span>{title}</span>
+        </div>
+
+        {condensedView ?? null}
+
+        <GroupControls className={styles.Controls}>
+          {controls}
+        </GroupControls>
+      </div>
+
+      {isCollapsed ? null : children}
     </div>
   </>;
 };
