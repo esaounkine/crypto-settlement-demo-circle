@@ -10,3 +10,17 @@ export const capitalise = (str) => {
     s[0].toUpperCase() + s.slice(1),
   ).join(' ');
 };
+
+export const groupBy = (arr, propName) => {
+  return arr.reduce((acc, curr) => {
+    const propVal = curr[propName];
+
+    if (!acc[propVal]) {
+      acc[propVal] = [];
+    }
+
+    acc[propVal].push(curr);
+
+    return acc;
+  }, {});
+};

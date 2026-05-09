@@ -5,8 +5,8 @@ import { Dropdown } from '../dropdown/Dropdown.jsx';
 export const Wallet = ({ chain, currency, address }) => {
   return <>
     <div className={styles.Container}>
-      <div>{chain}</div>
       <div>{currency}</div>
+      <div>{chain}</div>
       <div>{address}</div>
     </div>
   </>;

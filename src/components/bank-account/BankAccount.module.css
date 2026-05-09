@@ -5,6 +5,18 @@
     margin: 15pt 0;
 }
 
+.Col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 15pt 0;
+}
+
 .Note {
     background-color: rgb(246 243 211 / 0.95);
+}
+
+.InputAmount {
+    max-width: 250pt;
+    margin-bottom: 0 !important;
 }

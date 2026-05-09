@@ -3,6 +3,7 @@ import { ActionButton } from '../../components/button/ActionButton.jsx';
 import { BankAccount } from '../../components/bank-account/BankAccount.jsx';
 import { CreateWalletForm, Wallet } from '../../components/wallet/Wallet.jsx';
 import { useEffect, useState } from 'react';
+import { groupBy } from '../../util/utils.js';
 
 export const TopUpDetails = ({ circleConnector, onBankDeposit }) => {
   const [wallets, setWallets] = useState([]);
@@ -32,12 +33,18 @@ export const TopUpDetails = ({ circleConnector, onBankDeposit }) => {
     setBankAccounts(res);
   };
 
+  const toggleAddWalletForm = () => {
+    setShowAddWalletForm(!showAddWalletForm);
+  };
+
+  const walletsByCurrency = groupBy(wallets, 'currency');
+
   return <>
-    <Group title={'Wallets'} controls={<>
+    <Group title={'On-Chain'} collapsed={true} controls={<>
       <a href={'https://faucet.circle.com/'}>Faucet</a>
       <ActionButton label={'Add'}
                     icon={'plus'}
-                    onClick={() => setShowAddWalletForm(!showAddWalletForm)} />
+                    onClick={toggleAddWalletForm} />
       <ActionButton label={'Refresh'}
                     icon={'refresh'}
                     onClick={() => getWallets({ cache: 'skip' })} />
@@ -46,14 +53,17 @@ export const TopUpDetails = ({ circleConnector, onBankDeposit }) => {
       {!showAddWalletForm ? null :
         <CreateWalletForm submitForm={addWallet} />}
 
-      {wallets.map((w, i) =>
-        <Wallet key={`wallet-${i}`}
-                chain={w.chain}
-                currency={w.currency}
-                address={w.address} />)}
+      {Object.entries(walletsByCurrency).map(([c, ws], i) => <>
+        <section><h5>{c}</h5>
+          {ws.map((w, i) =>
+            <Wallet key={`wallet-${i}`}
+                    chain={w.chain}
+                    address={w.address} />)}
+        </section>
+      </>)}
     </Group>
 
-    <Group title={'Bank accounts'} controls={<>
+    <Group title={'On-Ramp'} collapsed={true} controls={<>
       <ActionButton label={'Refresh'}
                     icon={'refresh'}
                     onClick={() => getBankAccounts({ cache: 'skip' })} />

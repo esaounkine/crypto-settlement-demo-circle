@@ -5,6 +5,7 @@ import { Group } from '../../components/group-container/Container.jsx';
 import { Deposit } from '../../components/deposit/Deposit.jsx';
 import { TopUpDetails } from '../requisites/TopUpDetails.jsx';
 import { Balance } from '../../components/balance/Balance.jsx';
+import { Dialog } from '../../components/popover/Dialog.jsx';
 
 export const SendFlow = ({ circleConnector }) => {
   const [balances, setBalances] = useState([]);
@@ -38,6 +39,13 @@ export const SendFlow = ({ circleConnector }) => {
 
   return (
     <div className={styles.Container}>
+      {!showTopUpDetails ? null
+        : <Dialog onClose={toggleTopUp} title={'Top Up'}>
+          <TopUpDetails circleConnector={circleConnector}
+                        onBankDeposit={onBankDeposit} />
+        </Dialog>
+      }
+
       <Group title={'Deposits'}
              collapsed={true}
              controls={<>
@@ -45,11 +53,6 @@ export const SendFlow = ({ circleConnector }) => {
                              icon={'refresh'}
                              onClick={() => getDeposits({ cache: 'skip' })} />
              </>}>
-
-        {!showTopUpDetails ? null
-          : <TopUpDetails circleConnector={circleConnector}
-                          onBankDeposit={onBankDeposit} />
-        }
 
         {deposits.map((d, i) =>
           <Deposit key={`deposit-${i}`} {...d} />)}

@@ -1,5 +1,7 @@
 import styles from './BankAccount.module.css';
 import { useState } from 'react';
+import { Input } from '../input/Input.jsx';
+import { keywordToPictFn } from '../../util/react-util.jsx';
 
 export const BankAccount = ({ id, description, createdAt, trackingRef, circleConnector }) => {
   const [isSendingWire, setSendingWire] = useState(false);
@@ -10,7 +12,7 @@ export const BankAccount = ({ id, description, createdAt, trackingRef, circleCon
   const getDepositInstructions = async () => {
     const res = await circleConnector.getWireInstructions({
       bankAccountId: id,
-      currency: 'USD'
+      currency: 'USD',
     });
 
     setInstructions(res);
@@ -27,7 +29,7 @@ export const BankAccount = ({ id, description, createdAt, trackingRef, circleCon
       trackingRef,
       accountNumber,
       amount,
-      currency
+      currency,
     });
 
     setMockWire(res);
@@ -37,6 +39,21 @@ export const BankAccount = ({ id, description, createdAt, trackingRef, circleCon
       console.warn('The sandbox environment processes mock wire deposits in batches. A mock wire may take up to 15 minutes to complete.');
     }
   };
+
+  const mockDeposit = () => {
+    depositViaWire({
+      currency: instructions.beneficiaryBank.currency,
+      accountNumber: instructions.beneficiaryBank.accountNumber,
+      trackingRef: trackingRef,
+      amount: depositAmount,
+    });
+  };
+
+  const mockWireStatusPict = keywordToPictFn({
+    'complete': 'check',
+    'pending': 'hourglass-half',
+    'failed': 'times',
+  });
 
   return <>
     <div className={styles.Row}>
@@ -48,44 +65,42 @@ export const BankAccount = ({ id, description, createdAt, trackingRef, circleCon
       <div>/</div>
       <div>{trackingRef}</div>
       <div>
-        <a href={'#'} onClick={() => getDepositInstructions()}>Wire instructions</a>
+        <a href={'#'} onClick={() => getDepositInstructions()}>Top up from this account</a>
       </div>
     </div>
     {!instructions ? null : <>
-      <div className={styles.Row}>
-        <div>{instructions.beneficiary.name}</div>
-        <div>/</div>
-        <div>{instructions.beneficiaryBank.name}</div>
-        <div>/</div>
-        <div>{instructions.beneficiaryBank.swiftCode}</div>
-        <div>/</div>
-        <div>{instructions.beneficiaryBank.routingNumber}</div>
-        <div>/</div>
-        <div>{instructions.beneficiaryBank.accountNumber}</div>
-        <div>/</div>
-        <div>{instructions.beneficiaryBank.currency}</div>
-        <div>
-          <input type={'text'} placeholder={'Amount'} onChange={(e) => setDepositAmount(e.target.value)}
-                 value={depositAmount}/>
-          <a href={'#'} onClick={() => depositViaWire({
-            currency: instructions.beneficiaryBank.currency,
-            accountNumber: instructions.beneficiaryBank.accountNumber,
-            trackingRef: trackingRef,
-            amount: depositAmount
-          })}>Wire</a>
+      <div className={styles.Col}>
+        <h5>Wire Deposit Instructions</h5>
+        <div>Beneficiary: {instructions.beneficiary.name}</div>
+        <div>Bank name: {instructions.beneficiaryBank.name}</div>
+        <div>BIC: {instructions.beneficiaryBank.swiftCode}</div>
+        <div>Routing number: {instructions.beneficiaryBank.routingNumber}</div>
+        <div>Account number: {instructions.beneficiaryBank.accountNumber}</div>
+        <div>Currency: {instructions.beneficiaryBank.currency}</div>
+      </div>
+      <div className={styles.Col}>
+        <h5>Mock deposit</h5>
+        <div className={styles.Row}>
+          <input type={'number'} placeholder={'Amount'}
+                 onChange={(e) => setDepositAmount(e.target.value)}
+                 value={depositAmount}
+                 className={styles.InputAmount}
+          />
+          <button onClick={mockDeposit}>Wire</button>
         </div>
       </div>
-    </>}
-    {!mockWire ? null : <>
-      <div className={styles.Row}>
-        <div>{mockWire.status}</div>
-        <div>{mockWire.amount.amount} {mockWire.amount.currency}</div>
-        <div>{mockWire.trackingRef}</div>
-      </div>
-      <div className={styles.Row}>
-        <div
-          className={styles.Note}>{'The sandbox environment processes mock wire deposits in batches. A mock wire may take up to 15 minutes to complete.'}</div>
-      </div>
+
+      {!mockWire ? null : <>
+        <div className={styles.Row}>
+          <div>{mockWireStatusPict(mockWire.status)}</div>
+          <div>{mockWire.amount.amount} {mockWire.amount.currency}</div>
+          <div>Ref: {mockWire.trackingRef}</div>
+        </div>
+        <div className={styles.Row}>
+          <div
+            className={styles.Note}>{'The sandbox environment processes mock wire deposits in batches. A mock wire may take up to 15 minutes to complete.'}</div>
+        </div>
+      </>}
     </>}
   </>;
 };
