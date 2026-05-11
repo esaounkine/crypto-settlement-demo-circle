@@ -1,20 +1,26 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import styles from './Navigation.module.css';
 import { Logo } from '../logo/Logo.jsx';
 
 const sections = [
-  { id: 'settings', label: 'Settings' },
+  { id: 'settings', label: 'Settings', role: 'role-admin' },
   { id: 'address-book', label: 'Address Book' },
-  { id: 'send', label: 'Send' },
-  { id: 'receive', label: 'Receive' },
+  { id: 'send', label: 'Send', role: 'role-cust' },
+  { id: 'receive', label: 'Receive', role: 'role-cust' },
 ];
 
-export const Navigation = ({ selectedSectionId, onSectionSelect }) => {
+const sectionsForRoleId = (currentRoleId) => {
+  return sections.filter(s => !s.role || s.role === currentRoleId);
+};
+
+export const Navigation = ({ selectedSectionId, onSectionSelect, currentRoleId }) => {
   const selectSection = (sectionId) => (e) => {
     e.preventDefault();
 
     onSectionSelect(sectionId);
   };
+
+  const _sections = sectionsForRoleId(currentRoleId);
 
   return <>
     <nav className={styles.Container}>
@@ -22,20 +28,28 @@ export const Navigation = ({ selectedSectionId, onSectionSelect }) => {
         <li><Logo /></li>
       </ul>
       <ul>
-        {sections.map(section =>
+        {_sections.map(section =>
           <li key={`section-${section.id}`}>
-            <a href={`#${section.id}`} className={selectedSectionId === section.id ? styles.Active : ''} onClick={selectSection(section.id)}>{section.label}</a>
+            <a href={`#${section.id}`} className={selectedSectionId === section.id ? styles.Active : ''}
+               onClick={selectSection(section.id)}>{section.label}</a>
           </li>)}
       </ul>
     </nav>
   </>;
 };
 
-export const WithNavigation = ({ children }) => {
-  const [selectedSectionId, setSelectedSectionId] = useState(sections[0].id);
+export const WithNavigation = ({ children, currentRoleId }) => {
+  const sectionsAvailable = sectionsForRoleId(currentRoleId);
+  const [selectedSectionId, setSelectedSectionId] = useState(sectionsAvailable[0].id);
+
+  useEffect(() => {
+    setSelectedSectionId(sectionsAvailable[0].id);
+  }, [currentRoleId]);
 
   return <>
-    <Navigation selectedSectionId={selectedSectionId} onSectionSelect={setSelectedSectionId} />
+    <Navigation selectedSectionId={selectedSectionId}
+                onSectionSelect={setSelectedSectionId}
+                currentRoleId={currentRoleId} />
     <main className={'container'}>
       {children({ sectionId: selectedSectionId })}
     </main>

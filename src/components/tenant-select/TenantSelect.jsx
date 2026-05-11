@@ -1,28 +1,54 @@
-import { TenantSelectionStorageManager } from '../../connectors/StorageManager.js';
+import { TenantRoleSelectionStorageManager } from '../../connectors/StorageManager.js';
 import styles from './TenantSelect.module.css';
 
-const tenantSelectionStorageManager = new TenantSelectionStorageManager();
+const tenantRoleSelectionStorageManager = new TenantRoleSelectionStorageManager();
 
 const tenants = [
   { id: 'tenant-1', label: 'Bank 1', color: '#2563eb' },
   { id: 'tenant-2', label: 'Bank 2', color: '#f97316' },
 ];
 
-export const TenantSelect = ({ tenants, selectedTenant, onTenantSelect }) => {
+const roles = [
+  { id: 'role-admin', label: 'Admin', color: '#f10a24' },
+  { id: 'role-cust', label: 'Customer', color: '#001b58' },
+];
+
+export const TenantSelect = (
+  {
+    tenants,
+    selectedTenant,
+    selectedRole,
+    onTenantRoleSelect,
+  }) => {
   const selectTenant = (tenantId) => (e) => {
     e.preventDefault();
 
-    onTenantSelect(tenantId);
+    onTenantRoleSelect({ tenantId });
+  };
+
+  const selectRole = (roleId) => (e) => {
+    e.preventDefault();
+
+    onTenantRoleSelect({ roleId });
   };
 
   return <>
     <div className={styles.Container}>
       <div className={styles.Tumbler}>
+        {roles.map(role =>
+          <a
+            key={`role-${role.id}`}
+            href={'#'}
+            style={{ '--background-color': role.color }}
+            className={selectedRole.id === role.id ? styles.Active : styles.Option}
+            onClick={selectRole(role.id)}>{role.label}</a>)}
+      </div>
+      <div className={styles.Tumbler}>
         {tenants.map(tenant =>
           <a
             key={`tenant-${tenant.id}`}
             href={'#'}
-            style={{ '--tenant-color': tenant.color }}
+            style={{ '--background-color': tenant.color }}
             className={selectedTenant.id === tenant.id ? styles.Active : styles.Option}
             onClick={selectTenant(tenant.id)}>{tenant.label}</a>)}
       </div>
@@ -31,13 +57,20 @@ export const TenantSelect = ({ tenants, selectedTenant, onTenantSelect }) => {
 };
 
 export const WithTenant = ({ children }) => {
-  const [tenantSelection, updateTenantSelection] = tenantSelectionStorageManager.useState();
+  const [tenantRoleSelection, updateTenantRoleSelection] = tenantRoleSelectionStorageManager.useState();
 
-  const currentTenantId = tenantSelection.currentTenantId ?? tenants[0].id;
-  const selectedTenant = tenants.find(tenant => tenant.id === currentTenantId) ?? tenants[0];
+  const selectedTenant = tenantRoleSelection.currentTenantId
+    ? tenants.find(tenant => tenant.id === tenantRoleSelection.currentTenantId) ?? tenants[0]
+    : tenants[0];
+  const selectedRole = tenantRoleSelection.currentRoleId
+    ? roles.find(role => role.id === tenantRoleSelection.currentRoleId) ?? roles[0]
+    : roles[0];
 
-  const selectTenant = (tenantId) => {
-    updateTenantSelection({ currentTenantId: tenantId });
+  const selectTenantRole = ({ tenantId, roleId }) => {
+    updateTenantRoleSelection({
+      currentTenantId: tenantId ?? selectedTenant.id,
+      currentRoleId: roleId ?? selectedRole.id,
+    });
   };
 
   return <>
@@ -47,9 +80,10 @@ export const WithTenant = ({ children }) => {
       <TenantSelect
         tenants={tenants}
         selectedTenant={selectedTenant}
-        onTenantSelect={selectTenant}
+        selectedRole={selectedRole}
+        onTenantRoleSelect={selectTenantRole}
       />
-      {children({ tenant: selectedTenant })}
+      {children({ tenantId: selectedTenant.id, roleId: selectedRole.id })}
     </div>
   </>;
 };

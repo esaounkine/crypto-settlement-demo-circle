@@ -6,19 +6,19 @@ import { AddressBook } from '../containers/address-book/AddressBook.jsx';
 import { ReceiveFlow } from '../containers/flow/ReceiveFlow.jsx';
 import { SendFlow } from '../containers/flow/SendFlow.jsx';
 
-export const Main = ({ sectionId, tenant }) => {
-  const settingsStorageManager = new SettingsStorageManager(tenant.id);
+export const Main = ({ sectionId, tenantId, roleId }) => {
+  const settingsStorageManager = new SettingsStorageManager(tenantId);
 
   const [settings, updateSettings] = settingsStorageManager.useState();
 
   const circleConnector = useMemo(() => {
-    console.log('Creating Circle Connector for tenant', tenant.id);
+    console.log('Creating Circle Connector for tenant', tenantId);
 
     return new CachedCircleConnector(
       settings.circleApiKey,
-      new APICacheStorageManager(tenant.id),
+      new APICacheStorageManager(tenantId),
     );
-  }, [settings, tenant.id]);
+  }, [settings, tenantId]);
 
   const getSectionComponent = () => {
     switch (sectionId) {

@@ -62,9 +62,9 @@ export class SettingsStorageManager extends StorageManager {
   }
 }
 
-export class TenantSelectionStorageManager extends StorageManager {
+export class TenantRoleSelectionStorageManager extends StorageManager {
   constructor() {
-    super('crypto-demo-tenant-v1.0');
+    super('crypto-demo-tenant-v1.1');
   }
 }
 
