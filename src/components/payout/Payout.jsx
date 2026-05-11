@@ -2,6 +2,7 @@ import styles from './Payout.module.css';
 import { Dropdown } from '../dropdown/Dropdown.jsx';
 import { keywordToPictFn } from '../../util/react-util.jsx';
 import { DateTime } from '../date/DateTime.jsx';
+import { CurrencyAmount } from '../amount/CurrencyAmount.jsx';
 
 export const Payout = ({ recipients, ...t }) => {
   const statusPict = keywordToPictFn({
@@ -16,8 +17,8 @@ export const Payout = ({ recipients, ...t }) => {
     : null;
 
   const amountSent = t.amount.amount === t.toAmount.amount
-    ? <>{t.amount.amount} {t.amount.currency}</>
-    : <>{t.amount.amount} {t.amount.currency} &rarr; {t.toAmount.amount} {t.toAmount.currency}</>;
+    ? <><CurrencyAmount {...t.amount} /></>
+    : <><CurrencyAmount {...t.amount} /> &rarr; <CurrencyAmount {...t.toAmount} /></>;
 
   return <>
     <div className={styles.Container}>

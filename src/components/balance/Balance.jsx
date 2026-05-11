@@ -1,10 +1,10 @@
 import styles from './Balance.module.css';
+import { CurrencyAmount } from '../amount/CurrencyAmount.jsx';
 
 export const Balance = ({ currency, value }) => {
   return (<>
     <div className={styles.Container}>
-      <div>{value}</div>
-      <div>{currency}</div>
+      <CurrencyAmount currency={currency} amount={value} />
     </div>
   </>);
 };

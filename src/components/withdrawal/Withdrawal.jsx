@@ -1,6 +1,7 @@
 import styles from './Withdrawal.module.css';
 import { Dropdown } from '../dropdown/Dropdown.jsx';
 import { keywordToPictFn } from '../../util/react-util.jsx';
+import { CurrencyAmount } from '../amount/CurrencyAmount.jsx';
 
 export const Withdrawal = (w) => {
   const statusPict = keywordToPictFn({
@@ -12,7 +13,9 @@ export const Withdrawal = (w) => {
   return <>
     <div className={styles.Container}>
       <div>{statusPict(w.status)}</div>
-      <div>{w.amount.amount} {w.amount.currency}</div>
+      <div>
+        <CurrencyAmount amount={w.amount.amount} currency={w.amount.currency}/>
+      </div>
       <div>{w.destination.type}:{w.destination.id}</div>
     </div>
   </>;

@@ -1,7 +1,7 @@
 import styles from './BankAccount.module.css';
 import { useState } from 'react';
-import { Input } from '../input/Input.jsx';
 import { keywordToPictFn } from '../../util/react-util.jsx';
+import { CurrencyAmount } from '../amount/CurrencyAmount.jsx';
 
 export const BankAccount = ({ id, description, createdAt, trackingRef, circleConnector }) => {
   const [isSendingWire, setSendingWire] = useState(false);
@@ -93,7 +93,9 @@ export const BankAccount = ({ id, description, createdAt, trackingRef, circleCon
       {!mockWire ? null : <>
         <div className={styles.Row}>
           <div>{mockWireStatusPict(mockWire.status)}</div>
-          <div>{mockWire.amount.amount} {mockWire.amount.currency}</div>
+          <div>
+            <CurrencyAmount {...mockWire.amount} />
+          </div>
           <div>Ref: {mockWire.trackingRef}</div>
         </div>
         <div className={styles.Row}>
