@@ -25,6 +25,28 @@ export const Payout = ({ recipients, ...t }) => {
       new Date(t.updateDate).getTime() - new Date(t.createDate).getTime()
     ) / 1000);
 
+  const getScannerLink = (chain, address, isTestnet = true) => {
+    if (!chain || !address) {
+      return null;
+    }
+
+    switch (chain) {
+      case 'AVAX':
+        return `https://${isTestnet ? 'testnet.' : ''}avascan.info/blockchain/all/address/${address}/transactions`;
+      case 'SOL':
+        return `https://solscan.io/account/${address}${isTestnet ? '?cluster=devnet' : ''}`;
+      case 'ETH':
+        return `https://${isTestnet ? 'sepolia.' : ''}etherscan.io/address/${address}#tokentxns/`;
+      case 'XRP':
+        return `https://${isTestnet ? 'testnet.' : ''}xrpl.org/accounts/${address}`;
+      case 'XLM':
+        return `https://${isTestnet ? 'testnet.' : ''}stellarchain.io/address/${address}`;
+      default:
+        return null;
+    }
+  };
+  const scannerLink = getScannerLink(recipient?.chain, recipient?.address);
+
   return <>
     <div className={styles.Container}>
       <div className={styles.Row}>
@@ -40,7 +62,11 @@ export const Payout = ({ recipients, ...t }) => {
       <div className={styles.Row}>
         <span className={styles.DatumLabel}>Sent to:</span>
         {recipient
-          ? recipient.metadata?.nickname
+          ? <>
+            <span>{recipient.metadata?.nickname}</span>
+            {!scannerLink ? null
+              : <a href={scannerLink} target={'_blank'}>Scanner</a>}
+          </>
           : `${t.destination.type} ${t.destination.id}`}
       </div>
       <div className={styles.Row}>

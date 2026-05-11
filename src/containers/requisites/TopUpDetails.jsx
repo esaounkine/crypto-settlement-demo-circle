@@ -41,7 +41,7 @@ export const TopUpDetails = ({ circleConnector, onBankDeposit }) => {
 
   return <>
     <Group title={'On-Chain'} collapsed={true} controls={<>
-      <a href={'https://faucet.circle.com/'}>Faucet</a>
+      <a href={'https://faucet.circle.com/'} target={'_blank'}>Faucet</a>
       <ActionButton label={'Add'}
                     icon={'plus'}
                     onClick={toggleAddWalletForm} />
