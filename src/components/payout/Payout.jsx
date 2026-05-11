@@ -1,26 +1,60 @@
 import styles from './Payout.module.css';
 import { Dropdown } from '../dropdown/Dropdown.jsx';
 import { keywordToPictFn } from '../../util/react-util.jsx';
+import { DateTime } from '../date/DateTime.jsx';
 
-export const Payout = (t) => {
+export const Payout = ({ recipients, ...t }) => {
   const statusPict = keywordToPictFn({
     'complete': 'check',
     'pending': 'hourglass-half',
     'failed': 'times',
   });
 
+  const recipientType = t.destination.type;
+  const recipient = recipientType === 'address_book'
+    ? recipients.find(r => r.id === t.destination.id)
+    : null;
+
+  const amountSent = t.amount.amount === t.toAmount.amount
+    ? <>{t.amount.amount} {t.amount.currency}</>
+    : <>{t.amount.amount} {t.amount.currency} &rarr; {t.toAmount.amount} {t.toAmount.currency}</>;
+
   return <>
     <div className={styles.Container}>
-      <div>{statusPict(t.status)}</div>
-      <div>{t.id}</div>
-      <div>Destination {t.destination.type}:{t.destination.id}</div>
-      <div>{t.amount.amount} {t.amount.currency} &rarr; {t.toAmount.amount} {t.toAmount.currency}</div>
+      <div className={styles.Row}>
+        {statusPict(t.status)}
+        <DateTime value={t.createDate} />
+      </div>
+      <div className={styles.Row}>
+        <span className={styles.DatumLabel}>Sent to:</span>
+        {recipient
+          ? recipient.metadata?.nickname
+          : `${t.destination.type} ${t.destination.id}`}
+      </div>
+      <div className={styles.Row}>
+        <span className={styles.DatumLabel}>Amount sent:</span>
+        {amountSent}
+      </div>
       {!t.fees ? null
-        : <div>{t.fees.amount} {t.fees.currency}</div>}
+        : <div className={styles.Row}>
+          <span className={styles.DatumLabel}>Fees:</span>
+          {t.fees.amount} {t.fees.currency}
+        </div>}
       {!t.networkFees ? null
-        : <div>{t.networkFees.amount} {t.networkFees.currency}</div>}
-      <div>{t.transactionHash}</div>
-      <div>{t.errorCode}</div>
+        : <div className={styles.Row}>
+          <span className={styles.DatumLabel}>Network fees:</span>
+          {t.networkFees.amount} {t.networkFees.currency}
+        </div>}
+      {!t.transactionHash ? null
+        : <div className={styles.Row}>
+          <span className={styles.DatumLabel}>Tx hash:</span>
+          {t.transactionHash}
+        </div>}
+      {!t.errorCode ? null
+        : <div className={styles.Row}>
+          <span className={styles.DatumLabel}>Error code:</span>
+          {t.errorCode}
+        </div>}
     </div>
   </>;
 };

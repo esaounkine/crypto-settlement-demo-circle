@@ -124,7 +124,7 @@ export const SendFlow = ({ circleConnector }) => {
 
 
           {payouts.map((t, i) =>
-            <Payout key={`payout-${i}`} {...t} />)}
+            <Payout key={`payout-${i}`} recipients={recipients} {...t} />)}
         </Group>
       </div>
     </>;
