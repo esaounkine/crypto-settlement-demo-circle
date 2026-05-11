@@ -3,8 +3,11 @@ import { Dropdown } from '../dropdown/Dropdown.jsx';
 import { ChainSelect } from '../chain-select/ChainSelect.jsx';
 import { useEffect, useState } from 'react';
 import { BlockchainAddress } from '../blockchain/BlockchainAddress.jsx';
+import { ActionButton } from '../button/ActionButton.jsx';
+import { CurrencyAmount } from '../amount/CurrencyAmount.jsx';
+import { classes } from '../../util/utils.js';
 
-export const Payin = ({ circleConnector, ...t }) => {
+export const Payin = ({ circleConnector, onDelete, ...t }) => {
   const [details, setDetails] = useState(t);
 
   useEffect(() => {
@@ -21,14 +24,31 @@ export const Payin = ({ circleConnector, ...t }) => {
     setDetails(res);
   };
 
+  const lastStatus = t.timeline.reduce((a, b) => a.time > b.time ? a : b, t.timeline[0]);
+  const isExpired = lastStatus?.status === 'expired';
+
   return <>
-    <div className={styles.Container}>
-      <div>{t.id}</div>
-      <div>
-        <BlockchainAddress {...details.paymentMethods[0]} />
+    <div className={classes(styles.Item, isExpired ? styles.Inactive : null)}>
+      <div className={styles.Col}>
+        {/*<div>{t.id}</div>*/}
+        <div className={styles.Row}>
+          <BlockchainAddress {...details.paymentMethods[0]} enabled={!isExpired} />
+        </div>
+        <div className={styles.Row}>
+          <span>Paid:</span>
+          <CurrencyAmount {...t.amountPaid} />
+        </div>
+        <div className={styles.Row}>
+          <span>Refunded:</span>
+          <CurrencyAmount {...t.amountRefunded} />
+        </div>
       </div>
-      <div>Paid: {t.amountPaid.amount} {t.amountPaid.currency}</div>
-      <div>Refunded: {t.amountRefunded.amount} {t.amountRefunded.currency}</div>
+      <div className={styles.Controls}>
+        {isExpired ? null
+          : <ActionButton label={'Delete'}
+                          icon={'trash'}
+                          onClick={() => onDelete({ id: t.id })} />}
+      </div>
     </div>
   </>;
 };

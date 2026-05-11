@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { CreatePayinForm, Payin } from '../../components/payin/Payin.jsx';
-import { Payout } from '../../components/payout/Payout.jsx';
 import { ActionButton } from '../../components/button/ActionButton.jsx';
 import { GroupControls } from '../../components/group-container/Container.jsx';
 import { Dialog } from '../../components/popover/Dialog.jsx';
@@ -35,6 +34,12 @@ export const ReceiveFlow = ({ circleConnector }) => {
     setShowCreatePayinForm(!showCreatePayinForm);
   };
 
+  const deletePayin = async ({ id }) => {
+    await circleConnector.expirePayin({ id });
+
+    await getPayins({ cache: 'skip' });
+  };
+
   return showCreatePayinForm
     ? <Dialog onClose={toggleCreatePayinForm}
               title={'Create payment intent'}>
@@ -51,6 +56,9 @@ export const ReceiveFlow = ({ circleConnector }) => {
       </GroupControls>
 
       {payins.map((p, i) =>
-        <Payin key={`payin-${i}`} circleConnector={circleConnector} {...p} />)}
+        <Payin key={`payin-${i}`}
+               circleConnector={circleConnector}
+               onDelete={deletePayin}
+               {...p} />)}
     </>;
 };

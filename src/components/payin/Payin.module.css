@@ -1,5 +1,28 @@
-.Container {
+.Item {
+    display: flex;
+    flex-direction: row;
+    padding: 0.5rem;
+    gap: 0.7rem;
+    border-top: 1pt solid darkgray;
+    justify-content: space-between;
+}
+
+.Row {
     display: flex;
     flex-direction: row;
     gap: 0.5rem;
+}
+
+.Col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.Item .Controls {
+    align-self: center;
+}
+
+.Item.Inactive {
+    color: #7b8495;
 }

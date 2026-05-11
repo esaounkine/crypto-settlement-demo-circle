@@ -472,6 +472,24 @@ export class CircleConnector {
 
     return res;
   };
+
+  /**
+   * https://developers.circle.com/api-reference/cpn/managed-payments/payment-intents/expire-payment-intent
+   * @returns {Promise<void>}
+   */
+  expirePayin = async (
+    { id },
+    options,
+  ) => {
+    const res = await this.makeRequest({
+      endpoint: `/v1/paymentIntents/${id}/expire`,
+      method: 'POST',
+    }, options);
+
+    console.log('Deleted payin', res);
+
+    return res;
+  };
 }
 
 export class CachedCircleConnector extends CircleConnector {
