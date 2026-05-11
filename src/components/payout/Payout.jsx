@@ -20,11 +20,22 @@ export const Payout = ({ recipients, ...t }) => {
     ? <><CurrencyAmount {...t.amount} /></>
     : <><CurrencyAmount {...t.amount} /> &rarr; <CurrencyAmount {...t.toAmount} /></>;
 
+  const elapsedTimeS = Math.ceil(
+    (
+      new Date(t.updateDate).getTime() - new Date(t.createDate).getTime()
+    ) / 1000);
+
   return <>
     <div className={styles.Container}>
       <div className={styles.Row}>
         {statusPict(t.status)}
         <DateTime value={t.createDate} />
+        {!t.updateDate ? null
+          : <>
+            <span>&rarr;</span>
+            <DateTime value={t.updateDate} />
+            <span>({elapsedTimeS} sec)</span>
+          </>}
       </div>
       <div className={styles.Row}>
         <span className={styles.DatumLabel}>Sent to:</span>
