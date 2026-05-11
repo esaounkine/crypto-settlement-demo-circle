@@ -112,7 +112,7 @@ export const SendFlow = ({ circleConnector }) => {
         </Group>
 
         <Group title={'Payouts'}
-               collapsed={true}
+               collapsed={false}
                controls={<>
                  <ActionButton text={'Send payment'}
                                icon={'upload'}
