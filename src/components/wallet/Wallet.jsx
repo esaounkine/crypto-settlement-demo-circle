@@ -1,13 +1,13 @@
 import styles from './Wallet.module.css';
 import { ChainSelect } from '../chain-select/ChainSelect.jsx';
 import { Dropdown } from '../dropdown/Dropdown.jsx';
+import { BlockchainAddress } from '../blockchain/BlockchainAddress.jsx';
 
 export const Wallet = ({ chain, currency, address }) => {
   return <>
     <div className={styles.Container}>
       <div>{currency}</div>
-      <div>{chain}</div>
-      <div>{address}</div>
+      <BlockchainAddress address={address} chain={chain} />
     </div>
   </>;
 };

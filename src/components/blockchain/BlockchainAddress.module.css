@@ -1,0 +1,38 @@
+.Container {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.Chain {
+    font-size: 0.8rem;
+    font-weight: 600;
+    min-width: 25pt;
+    text-align: right;
+}
+
+.AddressBox {
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    font-family: monospace;
+    font-size: 0.8rem;
+    max-width: 350pt;
+    background-color: rgba(211, 211, 211, 0.16);
+    padding: 2pt 5pt;
+    align-content: center;
+    border-radius: 2pt;
+}
+
+.AddressValue {
+    overflow: scroll;
+    display: inline-flex;
+    max-width: 200pt;
+    box-shadow: inset 0 0 1pt 0.5pt #6C6C6C;
+    /*box-shadow: 2pt 0 5pt -2pt #6C6C6C;*/
+    padding: 2pt;
+}

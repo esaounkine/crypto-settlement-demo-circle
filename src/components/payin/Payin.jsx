@@ -2,6 +2,7 @@ import styles from './Payin.module.css';
 import { Dropdown } from '../dropdown/Dropdown.jsx';
 import { ChainSelect } from '../chain-select/ChainSelect.jsx';
 import { useEffect, useState } from 'react';
+import { BlockchainAddress } from '../blockchain/BlockchainAddress.jsx';
 
 export const Payin = ({ circleConnector, ...t }) => {
   const [details, setDetails] = useState(t);
@@ -23,7 +24,9 @@ export const Payin = ({ circleConnector, ...t }) => {
   return <>
     <div className={styles.Container}>
       <div>{t.id}</div>
-      <div>{details.paymentMethods[0].address}</div>
+      <div>
+        <BlockchainAddress {...details.paymentMethods[0]} />
+      </div>
       <div>Paid: {t.amountPaid.amount} {t.amountPaid.currency}</div>
       <div>Refunded: {t.amountRefunded.amount} {t.amountRefunded.currency}</div>
     </div>

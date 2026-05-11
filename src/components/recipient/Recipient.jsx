@@ -3,6 +3,7 @@ import { ChainSelect } from '../chain-select/ChainSelect.jsx';
 import { ActionButton } from '../button/ActionButton.jsx';
 import { keywordToPictFn } from '../../util/react-util.jsx';
 import { Input } from '../input/Input.jsx';
+import { BlockchainAddress } from '../blockchain/BlockchainAddress.jsx';
 
 export const Recipient = ({ id, address, status, chain, metadata, identity, onDelete }) => {
   const statusPict = keywordToPictFn({
@@ -35,7 +36,7 @@ export const Recipient = ({ id, address, status, chain, metadata, identity, onDe
           </div>
         </div>
         <div className={styles.Row}>
-          <div>{address} / {chain}</div>
+          <BlockchainAddress address={address} chain={chain} />
         </div>
       </div>
       <div className={styles.Controls}>
