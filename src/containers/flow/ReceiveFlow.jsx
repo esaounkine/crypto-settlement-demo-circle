@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CreatePayinForm, Payin } from '../../components/payin/Payin.jsx';
 import { ActionButton } from '../../components/button/ActionButton.jsx';
-import { GroupControls } from '../../components/group-container/Container.jsx';
+import { Group } from '../../components/group-container/Container.jsx';
 import { Dialog } from '../../components/popover/Dialog.jsx';
 
 export const ReceiveFlow = ({ circleConnector }) => {
@@ -46,19 +46,21 @@ export const ReceiveFlow = ({ circleConnector }) => {
       <CreatePayinForm submitForm={createPayin} />
     </Dialog>
     : <>
-      <GroupControls>
-        <ActionButton label={'Refresh feed'}
-                      icon={'refresh'}
-                      onClick={() => refreshFeed({ cache: 'skip' })} />
-        <ActionButton text={'Receive payment'}
-                      icon={'download'}
-                      onClick={toggleCreatePayinForm} />
-      </GroupControls>
-
-      {payins.map((p, i) =>
-        <Payin key={`payin-${i}`}
-               circleConnector={circleConnector}
-               onDelete={deletePayin}
-               {...p} />)}
+      <Group title={'Receiving Instructions'}
+             collapsed={false}
+             controls={<>
+               <ActionButton text={'Add Routing'}
+                             icon={'plus'}
+                             onClick={toggleCreatePayinForm} />
+               <ActionButton label={'Refresh feed'}
+                             icon={'refresh'}
+                             onClick={() => refreshFeed({ cache: 'skip' })} />
+             </>}>
+        {payins.map((p, i) =>
+          <Payin key={`payin-${i}`}
+                 circleConnector={circleConnector}
+                 onDelete={deletePayin}
+                 {...p} />)}
+      </Group>
     </>;
 };
