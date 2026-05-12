@@ -13,11 +13,13 @@ export const Liquidity = ({ circleConnector }) => {
   const [withdrawals, setWithdrawals] = useState([]);
   const [showTopUpDetails, setShowTopUpDetails] = useState(false);
   const [showAddWithdrawalForm, setShowAddWithdrawalForm] = useState(false);
+  const [bankAccounts, setBankAccounts] = useState([]);
 
   useEffect(() => {
     getBalances();
     getDeposits();
     getWithdrawals();
+    getBankAccounts();
   }, []);
 
   const getBalances = async (options = {}) => {
@@ -40,6 +42,12 @@ export const Liquidity = ({ circleConnector }) => {
     setDeposits(res);
   };
 
+  const getBankAccounts = async (options = {}) => {
+    const res = await circleConnector.getBankAccounts(options);
+
+    setBankAccounts(res);
+  };
+
   const getWithdrawals = async (options = {}) => {
     const res = await circleConnector.getBusinessPayouts(options);
 
@@ -50,6 +58,10 @@ export const Liquidity = ({ circleConnector }) => {
     await circleConnector.createBusinessPayout(formData);
 
     await getWithdrawals();
+  };
+
+  const toggleAddWithdrawalForm = () => {
+    setShowAddWithdrawalForm(!showAddWithdrawalForm);
   };
 
   return showTopUpDetails
@@ -93,9 +105,10 @@ export const Liquidity = ({ circleConnector }) => {
         <Group title={'Withdrawals'}
                collapsed={true}
                controls={<>
-                 <ActionButton label={'Add'}
-                               icon={'plus'}
-                               onClick={() => setShowAddWithdrawalForm(!showAddWithdrawalForm)} />
+                 {!bankAccounts?.length ? null
+                   : <ActionButton label={'Add'}
+                                   icon={'plus'}
+                                   onClick={toggleAddWithdrawalForm} />}
                  <ActionButton label={'Refresh'}
                                icon={'refresh'}
                                onClick={() => getWithdrawals({ cache: 'skip' })} />
