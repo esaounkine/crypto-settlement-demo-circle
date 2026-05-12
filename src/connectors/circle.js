@@ -74,30 +74,53 @@ export class CircleConnector {
    * https://developers.circle.com/api-reference/circle-mint/account/create-business-wire-account
    * @returns {Promise<void>}
    */
-  linkBankAccount = async ({ accountNumber, routingNumber }, options) => {
+  linkBankAccount = async (
+    {
+      iban,
+      accountNumber,
+      routingNumber,
+      beneficiaryName,
+      beneficiaryCity,
+      beneficiaryCountry,
+      beneficiaryLine1,
+      beneficiaryPostalCode,
+      beneficiaryLine2,
+      beneficiaryDistrict,
+      bankCountry,
+      bankName,
+      bankCity,
+      bankLine1,
+      bankLine2,
+      bankDistrict,
+    },
+    options,
+  ) => {
     const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/banks/wires',
       method: 'POST',
       body: {
         idempotencyKey: uuidv4(),
-        accountNumber: accountNumber ?? '12340010',
-        routingNumber: routingNumber ?? '121000248',
+        ...!iban?.length && {
+          accountNumber: accountNumber?.length ? accountNumber : undefined,
+          routingNumber: routingNumber?.length ? routingNumber : undefined,
+        },
+        iban: iban?.length ? iban : undefined,
         billingDetails: {
-          name: 'Satoshi Nakamoto',
-          city: 'Boston',
-          country: 'US',
-          line1: '100 Money Street',
-          postalCode: '01234',
-          line2: 'Suite 1',
-          district: 'MA',
+          name: beneficiaryName,
+          city: beneficiaryCity,
+          country: beneficiaryCountry,
+          line1: beneficiaryLine1,
+          line2: beneficiaryLine2,
+          postalCode: beneficiaryPostalCode,
+          district: beneficiaryDistrict,
         },
         bankAddress: {
-          country: 'US',
-          bankName: 'SAN FRANCISCO',
-          city: 'SAN FRANCISCO',
-          line1: '100 Money Street',
-          line2: 'Suite 1',
-          district: 'CA',
+          country: bankCountry,
+          bankName: bankName,
+          city: bankCity,
+          line1: bankLine1,
+          line2: bankLine2,
+          district: bankDistrict,
         },
       },
     }, options);

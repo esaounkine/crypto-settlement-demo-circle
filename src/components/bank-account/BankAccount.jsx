@@ -5,6 +5,7 @@ import { CurrencyAmount } from '../amount/CurrencyAmount.jsx';
 import { DateTime } from '../date/DateTime.jsx';
 import { classes } from '../../util/utils.js';
 import { CountryIndicator } from '../country-indicator/CountryIndicator.jsx';
+import { Input } from '../input/Input.jsx';
 
 export const BankAccount = (
   {
@@ -96,13 +97,16 @@ export const BankAccount = (
         <span>{trackingRef}</span>
       </div>
 
-      <div className={styles.Row}>
-        <input type={'number'} placeholder={'Amount'}
-               onChange={(e) => setDepositAmount(e.target.value)}
-               value={depositAmount}
-               className={styles.InputAmount}
-        />
-        <button onClick={mockDeposit}>Wire</button>
+      <div className={styles.Col}>
+        <div className={styles.DatumLabel}>Mock Wire</div>
+        <div className={styles.Row}>
+          <input type={'number'} placeholder={'Amount'}
+                 onChange={(e) => setDepositAmount(e.target.value)}
+                 value={depositAmount}
+                 className={styles.InputAmount}
+          />
+          <button onClick={mockDeposit}>Wire</button>
+        </div>
       </div>
 
       {!mockWire ? null : <>
@@ -119,5 +123,83 @@ export const BankAccount = (
         </div>
       </>}
     </div>
+  </>;
+};
+
+export const LinkBankAccountForm = ({ submitForm }) => {
+  const [bankCountry, setBankCountry] = useState('');
+  const [beneficiaryCountry, setBeneficiaryCountry] = useState('');
+
+  const onFormSubmit = async (e) => {
+    e.preventDefault();
+
+    const formData = Object.fromEntries([
+      'iban',
+      'accountNumber',
+      'routingNumber',
+      'beneficiaryName',
+      'beneficiaryCountry',
+      'beneficiaryPostalCode',
+      'beneficiaryCity',
+      'beneficiaryLine1',
+      'beneficiaryLine2',
+      'beneficiaryDistrict',
+      'bankName',
+      'bankCountry',
+      'bankCity',
+      'bankLine1',
+      'bankLine2',
+      'bankDistrict',
+    ]
+      .map(id => [id, document.getElementById(id).value]));
+
+    console.log('Link bank account form data', formData);
+
+    submitForm(formData);
+  };
+
+  const extractCountry = (iban) => {
+    const country = iban.slice(0, 2).toUpperCase();
+
+    if (country) {
+      setBankCountry(country);
+      setBeneficiaryCountry(country);
+    }
+  };
+
+  const onBankCountryChange = (country) => {
+    setBankCountry(country);
+  };
+
+  const onBeneficiaryCountryChange = (country) => {
+    setBeneficiaryCountry(country);
+  };
+
+  return <>
+    <form onSubmit={onFormSubmit}>
+      <Input id={'iban'} onChange={extractCountry} label={'IBAN'} />
+      <Input id={'accountNumber'} label={'account number (required if no IBAN)'} />
+      <Input id={'routingNumber'} label={'routing number (required if no IBAN)'} />
+      <Input id={'beneficiaryName'} label={'Beneficiary name'} />
+      <Input id={'beneficiaryCountry'}
+             value={beneficiaryCountry}
+             onChange={onBeneficiaryCountryChange}
+             label={'Beneficiary Country code (e.g. US)'} />
+      <Input id={'beneficiaryPostalCode'} label={'Beneficiary postal code'} />
+      <Input id={'beneficiaryCity'} label={'Beneficiary city'} />
+      <Input id={'beneficiaryLine1'} label={'Beneficiary address line 1'} />
+      <Input id={'beneficiaryLine2'} label={'Beneficiary address line 2'} />
+      <Input id={'beneficiaryDistrict'} label={'Beneficiary District/State'} />
+      <Input id={'bankName'} label={'bank name'} />
+      <Input id={'bankCountry'}
+             value={bankCountry}
+             onChange={onBankCountryChange}
+             label={'Bank Country code (e.g. US)'} />
+      <Input id={'bankCity'} label={'Bank City'} />
+      <Input id={'bankLine1'} label={'Bank Address line 1'} />
+      <Input id={'bankLine2'} label={'Bank Address line 2'} />
+      <Input id={'bankDistrict'} label={'Bank District/State'} />
+      <input type={'submit'} value={'Link bank account'} />
+    </form>
   </>;
 };
