@@ -1,6 +1,6 @@
 import styles from './BankAccount.module.css';
 import { useState } from 'react';
-import { keywordToPictFn } from '../../util/react-util.jsx';
+import { statusPict } from '../../util/react-util.jsx';
 import { CurrencyAmount } from '../amount/CurrencyAmount.jsx';
 
 export const BankAccount = ({ id, description, createdAt, trackingRef, circleConnector }) => {
@@ -49,12 +49,6 @@ export const BankAccount = ({ id, description, createdAt, trackingRef, circleCon
     });
   };
 
-  const mockWireStatusPict = keywordToPictFn({
-    'complete': 'check',
-    'pending': 'hourglass-half',
-    'failed': 'times',
-  });
-
   return <>
     <div className={styles.Row}>
       <div>{id}</div>
@@ -92,7 +86,7 @@ export const BankAccount = ({ id, description, createdAt, trackingRef, circleCon
 
       {!mockWire ? null : <>
         <div className={styles.Row}>
-          <div>{mockWireStatusPict(mockWire.status)}</div>
+          <div>{statusPict(mockWire.status)}</div>
           <div>
             <CurrencyAmount {...mockWire.amount} />
           </div>

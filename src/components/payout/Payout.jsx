@@ -1,15 +1,10 @@
 import styles from './Payout.module.css';
 import { Dropdown } from '../dropdown/Dropdown.jsx';
-import { keywordToPictFn } from '../../util/react-util.jsx';
+import { statusPict } from '../../util/react-util.jsx';
 import { DateTime } from '../date/DateTime.jsx';
 import { CurrencyAmount } from '../amount/CurrencyAmount.jsx';
 
 export const Payout = ({ recipients, ...t }) => {
-  const statusPict = keywordToPictFn({
-    'complete': 'check',
-    'pending': 'hourglass-half',
-    'failed': 'times',
-  });
 
   const recipientType = t.destination.type;
   const recipient = recipientType === 'address_book'

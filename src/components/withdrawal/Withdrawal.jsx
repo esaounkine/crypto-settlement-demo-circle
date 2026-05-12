@@ -1,20 +1,14 @@
 import styles from './Withdrawal.module.css';
 import { Dropdown } from '../dropdown/Dropdown.jsx';
-import { keywordToPictFn } from '../../util/react-util.jsx';
+import { statusPict } from '../../util/react-util.jsx';
 import { CurrencyAmount } from '../amount/CurrencyAmount.jsx';
 
 export const Withdrawal = (w) => {
-  const statusPict = keywordToPictFn({
-    'complete': 'check',
-    'pending': 'hourglass-half',
-    'failed': 'times',
-  });
-
   return <>
     <div className={styles.Container}>
       <div>{statusPict(w.status)}</div>
       <div>
-        <CurrencyAmount amount={w.amount.amount} currency={w.amount.currency}/>
+        <CurrencyAmount amount={w.amount.amount} currency={w.amount.currency} />
       </div>
       <div>{w.destination.type}:{w.destination.id}</div>
     </div>
@@ -35,14 +29,14 @@ export const AddWithdrawalForm = ({ bankAccounts, submitForm }) => {
 
   return <>
     <form onSubmit={onFormSubmit}>
-      <input type={'text'} id={'amount'} placeholder={'amount'}/>
-      <Dropdown id={'currency'} values={['USD']}/>
+      <input type={'text'} id={'amount'} placeholder={'amount'} />
+      <Dropdown id={'currency'} values={['USD']} />
       <Dropdown id={'bankAccountId'} values={bankAccounts.map((b) => ({
         value: b.id,
-        label: b.description
-      }))}/>
-      <input type={'text'} id={'ref'} placeholder={'ref'}/>
-      <input type={'submit'} value={'Submit'}/>
+        label: b.description,
+      }))} />
+      <input type={'text'} id={'ref'} placeholder={'ref'} />
+      <input type={'submit'} value={'Submit'} />
     </form>
   </>;
 };

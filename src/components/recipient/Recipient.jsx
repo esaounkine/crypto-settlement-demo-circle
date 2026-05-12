@@ -1,17 +1,11 @@
 import styles from './Recipient.module.css';
 import { ChainSelect } from '../chain-select/ChainSelect.jsx';
 import { ActionButton } from '../button/ActionButton.jsx';
-import { keywordToPictFn } from '../../util/react-util.jsx';
+import { keywordToPictFn, statusPict } from '../../util/react-util.jsx';
 import { Input } from '../input/Input.jsx';
 import { BlockchainAddress } from '../blockchain/BlockchainAddress.jsx';
 
 export const Recipient = ({ id, address, status, chain, metadata, identity, onDelete }) => {
-  const statusPict = keywordToPictFn({
-    'active': 'check',
-    'pending': 'hourglass-half',
-    'inactive': 'times',
-  });
-
   const identityTypePict = keywordToPictFn({
     'individual': 'user',
     'business': 'building',

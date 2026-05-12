@@ -4,3 +4,11 @@ export const keywordToPictFn = (mapping) => (keyword) => {
       <i className={`fa fa-${pict}`} aria-hidden="true"></i>
     </span>;
 };
+
+export const statusPict = keywordToPictFn({
+  'complete': 'check',
+  'active': 'check',
+  'pending': 'clock-o',
+  'failed': 'times',
+  'inactive': 'times',
+});
