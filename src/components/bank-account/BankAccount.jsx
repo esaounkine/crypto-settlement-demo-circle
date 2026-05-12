@@ -1,13 +1,25 @@
 import styles from './BankAccount.module.css';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { statusPict } from '../../util/react-util.jsx';
 import { CurrencyAmount } from '../amount/CurrencyAmount.jsx';
+import { DateTime } from '../date/DateTime.jsx';
+import { classes } from '../../util/utils.js';
+import { CountryIndicator } from '../country-indicator/CountryIndicator.jsx';
 
-export const BankAccount = ({ id, description, createdAt, trackingRef, circleConnector }) => {
+export const BankAccount = (
+  {
+    id, status, createDate, bankAddress, trackingRef,
+    circleConnector,
+  },
+) => {
   const [isSendingWire, setSendingWire] = useState(false);
   const [instructions, setInstructions] = useState(null);
   const [depositAmount, setDepositAmount] = useState(0);
   const [mockWire, setMockWire] = useState(null);
+
+  useEffect(() => {
+    getDepositInstructions();
+  }, [id]);
 
   const getDepositInstructions = async () => {
     const res = await circleConnector.getWireInstructions({
@@ -49,39 +61,48 @@ export const BankAccount = ({ id, description, createdAt, trackingRef, circleCon
     });
   };
 
+  const bankCountry = bankAddress?.country || instructions?.beneficiaryBank?.country;
+
   return <>
-    <div className={styles.Row}>
-      <div>{id}</div>
-      <div>/</div>
-      <div>{description}</div>
-      <div>/</div>
-      <div>{createdAt}</div>
-      <div>/</div>
-      <div>{trackingRef}</div>
-      <div>
-        <a href={'#'} onClick={() => getDepositInstructions()}>Top up from this account</a>
+    <div className={styles.Col}>
+      <div className={styles.Row}>
+        <span>{statusPict(status)}</span>
+        <DateTime value={createDate} />
+        {!bankCountry ? null : <CountryIndicator country={bankCountry} />}
       </div>
-    </div>
-    {!instructions ? null : <>
-      <div className={styles.Col}>
-        <h5>Wire Deposit Instructions</h5>
-        <div>Beneficiary: {instructions.beneficiary.name}</div>
-        <div>Bank name: {instructions.beneficiaryBank.name}</div>
-        <div>BIC: {instructions.beneficiaryBank.swiftCode}</div>
-        <div>Routing number: {instructions.beneficiaryBank.routingNumber}</div>
-        <div>Account number: {instructions.beneficiaryBank.accountNumber}</div>
-        <div>Currency: {instructions.beneficiaryBank.currency}</div>
-      </div>
-      <div className={styles.Col}>
-        <h5>Mock deposit</h5>
-        <div className={styles.Row}>
-          <input type={'number'} placeholder={'Amount'}
-                 onChange={(e) => setDepositAmount(e.target.value)}
-                 value={depositAmount}
-                 className={styles.InputAmount}
-          />
-          <button onClick={mockDeposit}>Wire</button>
+      <div className={styles.Row}>
+        <div className={classes(styles.Col, styles.DetailsBody)}>
+          <span className={styles.DetailHeader}>Bank address</span>
+          <span>Bank name: {bankAddress.bankName}</span>
+          <span>Address: {bankAddress.line1}</span>
+          <span>{bankAddress.city}, {bankAddress.district}</span>
+          <span>{bankAddress.country}</span>
         </div>
+
+        {!instructions ? null : <>
+          <div className={classes(styles.Col, styles.DetailsBody)}>
+            <span className={styles.DetailHeader}>Wire Deposit Instructions</span>
+            <span>Beneficiary: {instructions.beneficiary.name}</span>
+            <span>Bank name: {instructions.beneficiaryBank.name}</span>
+            <span>BIC: {instructions.beneficiaryBank.swiftCode}</span>
+            <span>Account number: {instructions.beneficiaryBank.accountNumber}</span>
+            <span>Routing number: {instructions.beneficiaryBank.routingNumber}</span>
+            <span>Currency: {instructions.beneficiaryBank.currency}</span>
+          </div>
+        </>}
+      </div>
+      <div className={styles.Row}>
+        <div className={styles.DatumLabel}>Tracking ref</div>
+        <span>{trackingRef}</span>
+      </div>
+
+      <div className={styles.Row}>
+        <input type={'number'} placeholder={'Amount'}
+               onChange={(e) => setDepositAmount(e.target.value)}
+               value={depositAmount}
+               className={styles.InputAmount}
+        />
+        <button onClick={mockDeposit}>Wire</button>
       </div>
 
       {!mockWire ? null : <>
@@ -97,6 +118,6 @@ export const BankAccount = ({ id, description, createdAt, trackingRef, circleCon
             className={styles.Note}>{'The sandbox environment processes mock wire deposits in batches. A mock wire may take up to 15 minutes to complete.'}</div>
         </div>
       </>}
-    </>}
+    </div>
   </>;
 };
