@@ -14,6 +14,7 @@
     max-width: 100vw;
     padding: 0 10pt;
     border-bottom: 5pt solid var(--tenant-color);
+    font-size: 0.6rem;
 }
 
 .Tumbler {
@@ -22,6 +23,7 @@
     display: flex;
     gap: 2pt;
     padding: 3pt;
+    white-space: nowrap;
 }
 
 .Option,
