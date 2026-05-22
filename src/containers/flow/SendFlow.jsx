@@ -4,8 +4,9 @@ import { ActionButton } from '../../components/button/ActionButton.jsx';
 import { Group } from '../../components/group-container/Container.jsx';
 import { CreatePayoutForm, Payout } from '../../components/payout/Payout.jsx';
 import { Dialog } from '../../components/popover/Dialog.jsx';
+import { indexBy } from '../../util/utils.js';
 
-export const SendFlow = ({ circleConnector }) => {
+export const SendFlow = ({ circleConnector, ledgerService }) => {
   const [recipients, setRecipients] = useState([]);
   const [showNewPayoutForm, setShowNewPayoutForm] = useState(false);
   const [payouts, setPayouts] = useState([]);
@@ -14,6 +15,64 @@ export const SendFlow = ({ circleConnector }) => {
     getRecipients();
     getPayouts();
   }, []);
+
+  useEffect(() => {
+    if (recipients.length && payouts.length) {
+      reconcilePayoutsWithLedger(payouts, recipients);
+    }
+  }, [recipients, payouts]);
+
+  const recordTransactionInLedger = (formData) => {
+    const { recipientId, amount, currency } = formData;
+    const { chain, address } = recipients.find(r => r.id === recipientId);
+
+    const payload = {
+      target: {
+        chain,
+        address,
+      },
+      createdAt: new Date().toISOString(),
+      amount: amount,
+      currency: currency,
+      status: 'pending',
+    };
+
+    ledgerService.insert(payload);
+
+    console.info('Recorded transaction in ledger', payload);
+  };
+
+  const reconcilePayoutsWithLedger = (_payouts, _recipients) => {
+    const pending = ledgerService.getAll().filter(t => t.status === 'pending');
+    const recipientsById = indexBy(_recipients, 'id');
+
+    pending.forEach(p => {
+      const match = _payouts
+        .filter(_p => _p.createDate >= p.createdAt)
+        .find(payout => {
+          const recipient = (recipientsById[payout.destination.id]);
+
+          if (!recipient) {
+            console.log(`No recipient found for payout ${payout.id}, skipping...`);
+            return false;
+          }
+
+          return Number(payout.amount.amount).toString() === Number(p.amount).toString()
+            && payout.amount.currency === p.currency
+            && recipient.address === p.target.address
+            && recipient.chain === p.target.chain;
+        });
+
+      if (match) {
+        ledgerService.update(p.id, { status: 'completed', payoutId: match.id });
+        console.info('Reconciled payout with ledger transaction', {
+          payout: match, transaction: p,
+        });
+      } else {
+        console.warn('No matching payout found for ledger transaction', p);
+      }
+    });
+  };
 
   const getPayouts = async (options = {}) => {
     const res = await circleConnector.getPayouts(options);
@@ -32,6 +91,8 @@ export const SendFlow = ({ circleConnector }) => {
   };
 
   const createPayout = async (formData) => {
+    recordTransactionInLedger(formData);
+
     await circleConnector.createPayout(formData);
 
     toggleCreatePayoutForm();

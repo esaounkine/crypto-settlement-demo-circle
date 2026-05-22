@@ -73,3 +73,9 @@ export class APICacheStorageManager extends StorageService {
     super(`crypto-demo-${tenantId}-api-cache-v1.0`);
   }
 }
+
+export class LedgerStorageManager extends StorageService {
+  constructor() {
+    super(`crypto-demo-ledger-v1.0`);
+  }
+}

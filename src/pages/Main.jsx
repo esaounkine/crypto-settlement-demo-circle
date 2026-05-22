@@ -5,9 +5,11 @@ import { Settings } from '../containers/settings/Settings.jsx';
 import { AddressBook } from '../containers/address-book/AddressBook.jsx';
 import { ReceiveFlow } from '../containers/flow/ReceiveFlow.jsx';
 import { SendFlow } from '../containers/flow/SendFlow.jsx';
+import { LedgerService } from '../services/LedgerService.js';
 
 export const Main = ({ sectionId, tenantId, roleId }) => {
   const settingsStorageManager = new SettingsStorageManager(tenantId);
+  const ledgerService = new LedgerService();
 
   const [settings, updateSettings] = settingsStorageManager.useState();
 
@@ -31,9 +33,13 @@ export const Main = ({ sectionId, tenantId, roleId }) => {
       case 'address-book':
         return <AddressBook circleConnector={circleConnector} />;
       case 'receive':
-        return <ReceiveFlow circleConnector={circleConnector} />;
+        return <ReceiveFlow
+          circleConnector={circleConnector}
+          ledgerService={ledgerService} />;
       case 'send':
-        return <SendFlow circleConnector={circleConnector} />;
+        return <SendFlow
+          circleConnector={circleConnector}
+          ledgerService={ledgerService} />;
       default:
         return null;
     }

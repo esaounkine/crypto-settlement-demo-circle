@@ -24,3 +24,13 @@ export const groupBy = (arr, propName) => {
     return acc;
   }, {});
 };
+
+export const indexBy = (arr, propName) => {
+  return arr.reduce((acc, curr) => {
+    const propVal = curr[propName];
+
+    acc[propVal] = curr;
+
+    return acc;
+  }, {});
+};
