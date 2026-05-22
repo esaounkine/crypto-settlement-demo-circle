@@ -19,7 +19,7 @@ export const ReceiveFlow = ({ circleConnector }) => {
   const getPayins = async (options = {}) => {
     const res = await circleConnector.getPayins(options);
 
-    setPayins(res);
+    setPayins(res.filter(p => !p.isExpired));
   };
 
   const createPayin = async (formData) => {
@@ -46,10 +46,11 @@ export const ReceiveFlow = ({ circleConnector }) => {
       <CreatePayinForm submitForm={createPayin} />
     </Dialog>
     : <>
-      <Group title={'Receiving Instructions'}
+      <Group title={'Bank Details'}
              collapsed={false}
+             orientation={'carousel'}
              controls={<>
-               <ActionButton text={'Add Routing'}
+               <ActionButton text={'Add Bank Details'}
                              icon={'plus'}
                              onClick={toggleCreatePayinForm} />
                <ActionButton label={'Refresh feed'}

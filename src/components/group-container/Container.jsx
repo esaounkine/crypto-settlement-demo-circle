@@ -1,6 +1,7 @@
 import styles from './Container.module.css';
 import { classes } from '../../util/utils.js';
 import { useState } from 'react';
+import { Carousel } from '../carousel/Carousel.jsx';
 
 export const Container = ({ title, children }) => {
   return <>
@@ -17,6 +18,7 @@ export const Group = (
     title,
     children,
     controls,
+    orientation = 'list',
     condensedView = null,
     collapsed = false,
     expandable = true,
@@ -29,6 +31,8 @@ export const Group = (
       setCollapsed(!isCollapsed);
     }
   };
+
+  const isCarousel = orientation === 'carousel';
 
   return <>
     <div className={styles.Group}>
@@ -47,7 +51,12 @@ export const Group = (
         </GroupControls>
       </div>
 
-      {isCollapsed ? null : children}
+      {isCollapsed
+        ? null
+        : isCarousel
+          ? <Carousel>{children}</Carousel>
+          : <>{children}</>
+      }
     </div>
   </>;
 };

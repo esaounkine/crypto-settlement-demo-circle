@@ -447,7 +447,15 @@ export class CircleConnector {
 
     console.log('Fetched payins', res);
 
-    return res ?? [];
+    return res.map(t => {
+      const lastStatus = t.timeline.reduce((a, b) => a.time > b.time ? a : b, t.timeline[0]);
+      const isExpired = lastStatus?.status === 'expired';
+      return {
+        ...t,
+        status: lastStatus?.status,
+        isExpired,
+      };
+    }) ?? [];
   };
 
   /**
