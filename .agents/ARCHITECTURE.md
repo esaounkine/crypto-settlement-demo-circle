@@ -16,7 +16,7 @@ This is a React application, built with Vite. The code is organized in a layered
 ├─────────────────────────────────────────────┤
 │  Components (Balance, Wallet, Deposit, ...) │  ← Presentational UI, forms
 ├─────────────────────────────────────────────┤
-│  Connectors (CircleConnector, StorageManager)│ ← API clients, persistence
+│  Connectors (CircleConnector, StorageService)│ ← API clients, persistence
 └─────────────────────────────────────────────┘
 ```
 
@@ -44,7 +44,7 @@ Presentational components, each in their own folder with co-located CSS Module:
 ### Connectors
 
 - **CircleConnector** — Stateless API client class. Takes an API key at construction. Each method maps 1:1 to a Circle REST endpoint. All calls go to `api-sandbox.circle.com`.
-- **StorageManager** — Generic `localStorage` wrapper with a React `useState()` hook that auto-persists. `SettingsStorageManager` is a subclass with a fixed storage key.
+- **StorageService** — Generic `localStorage` wrapper with a React `useState()` hook that auto-persists. `SettingsStorageManager` is a subclass with a fixed storage key.
 
 ## Dependencies
 

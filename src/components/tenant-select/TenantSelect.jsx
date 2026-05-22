@@ -1,4 +1,4 @@
-import { TenantRoleSelectionStorageManager } from '../../connectors/StorageManager.js';
+import { TenantRoleSelectionStorageManager } from '../../services/StorageService.js';
 import styles from './TenantSelect.module.css';
 
 const tenantRoleSelectionStorageManager = new TenantRoleSelectionStorageManager();

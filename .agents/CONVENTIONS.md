@@ -45,7 +45,7 @@
 ## State Management
 
 - Use React `useState` for local/container state
-- For persisted state, use `StorageManager.useState()` which syncs to `localStorage`
+- For persisted state, use `StorageService.useState()` which syncs to `localStorage`
 - Pass dependencies and selected state explicitly as props
 - No global state, no context providers (yet) — keep it simple
 

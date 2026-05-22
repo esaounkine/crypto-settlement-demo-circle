@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { CachedCircleConnector } from '../connectors/circle.js';
-import { APICacheStorageManager, SettingsStorageManager } from '../connectors/StorageManager.js';
+import { APICacheStorageManager, SettingsStorageManager } from '../services/StorageService.js';
 import { Settings } from '../containers/settings/Settings.jsx';
 import { AddressBook } from '../containers/address-book/AddressBook.jsx';
 import { ReceiveFlow } from '../containers/flow/ReceiveFlow.jsx';

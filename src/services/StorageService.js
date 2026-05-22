@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-class StorageManager {
+class StorageService {
   constructor(storageKey) {
     this.storageKey = storageKey;
   }
@@ -56,19 +56,19 @@ class StorageManager {
   }
 }
 
-export class SettingsStorageManager extends StorageManager {
+export class SettingsStorageManager extends StorageService {
   constructor(tenantId) {
     super(`crypto-demo-${tenantId}-settings-v1.0`);
   }
 }
 
-export class TenantRoleSelectionStorageManager extends StorageManager {
+export class TenantRoleSelectionStorageManager extends StorageService {
   constructor() {
     super('crypto-demo-tenant-v1.1');
   }
 }
 
-export class APICacheStorageManager extends StorageManager {
+export class APICacheStorageManager extends StorageService {
   constructor(tenantId) {
     super(`crypto-demo-${tenantId}-api-cache-v1.0`);
   }
