@@ -4,7 +4,7 @@ import { Logo } from '../logo/Logo.jsx';
 
 const sections = [
   { id: 'settings', label: 'Settings', role: 'role-admin' },
-  { id: 'address-book', label: 'Address Book' },
+  { id: 'address-book', label: 'Address Book', role: 'role-admin' },
   { id: 'send', label: 'Send', role: 'role-cust' },
   { id: 'receive', label: 'Receive', role: 'role-cust' },
 ];
