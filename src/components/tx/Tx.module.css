@@ -1,0 +1,13 @@
+.Container {
+
+}
+
+.Row {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+}
+
+.DatumLabel {
+    font-weight: 600;
+}

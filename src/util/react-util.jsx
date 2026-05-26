@@ -7,6 +7,7 @@ export const keywordToPictFn = (mapping) => (keyword) => {
 
 export const statusPict = keywordToPictFn({
   'complete': 'check',
+  'completed': 'check',
   'active': 'check',
   'pending': 'clock-o',
   'failed': 'times',

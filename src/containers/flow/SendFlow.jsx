@@ -5,15 +5,18 @@ import { Group } from '../../components/group-container/Container.jsx';
 import { CreatePayoutForm, Payout } from '../../components/payout/Payout.jsx';
 import { Dialog } from '../../components/popover/Dialog.jsx';
 import { indexBy } from '../../util/utils.js';
+import { Tx } from '../../components/tx/Tx.jsx';
 
 export const SendFlow = ({ circleConnector, ledgerService, userId }) => {
   const [recipients, setRecipients] = useState([]);
   const [showNewPayoutForm, setShowNewPayoutForm] = useState(false);
   const [payouts, setPayouts] = useState([]);
+  const [txs, setTxs] = useState([]);
 
   useEffect(() => {
     getRecipients();
     getPayouts();
+    getTransactionsFromLedger();
   }, []);
 
   useEffect(() => {
@@ -32,8 +35,8 @@ export const SendFlow = ({ circleConnector, ledgerService, userId }) => {
         address,
       },
       source: {
-        type:'customer',
-        id: userId
+        type: 'customer',
+        id: userId,
       },
       createdAt: new Date().toISOString(),
       amount: amount,
@@ -44,6 +47,36 @@ export const SendFlow = ({ circleConnector, ledgerService, userId }) => {
     ledgerService.insert(payload);
 
     console.info('Recorded transaction in ledger', payload);
+  };
+
+  const getTransactionsFromLedger = async () => {
+    const payouts = await getPayouts();
+    const recipients = await getRecipients();
+
+    const records = ledgerService.getAll();
+
+    const transactions = records
+      .map(r => {
+        const direction = r.source.type === 'customer' && r.source.id === userId
+          ? 'out'
+          : 'in';
+
+        const payout = r.payoutId ? payouts.find(p => p.id === r.payoutId) : null;
+        const counterpart = payout ? recipients.find(r => r.id === payout.destination.id) : null;
+
+        return {
+          ...r,
+          direction,
+          payout,
+          counterpart,
+        };
+      });
+
+    console.info('Fetched transactions from ledger', transactions);
+
+    setTxs(transactions);
+
+    return transactions;
   };
 
   const reconcilePayoutsWithLedger = (_payouts, _recipients) => {
@@ -82,12 +115,16 @@ export const SendFlow = ({ circleConnector, ledgerService, userId }) => {
     const res = await circleConnector.getPayouts(options);
 
     setPayouts(res);
+
+    return res;
   };
 
   const getRecipients = async (options = {}) => {
     const res = await circleConnector.getRecipientAddresses(options);
 
     setRecipients(res);
+
+    return res;
   };
 
   const toggleCreatePayoutForm = () => {
@@ -144,8 +181,8 @@ export const SendFlow = ({ circleConnector, ledgerService, userId }) => {
                </>}>
 
 
-          {payouts.map((t, i) =>
-            <Payout key={`payout-${i}`} recipients={recipients} {...t} />)}
+          {txs.map((tx, i) =>
+            <Tx key={`tx-${i}`} {...tx} />)}
         </Group>
       </div>
     </>;
