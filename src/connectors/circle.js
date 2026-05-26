@@ -93,7 +93,7 @@ export class CircleConnector {
       bankLine2,
       bankDistrict,
     },
-    options,
+    options = {},
   ) => {
     const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/banks/wires',
@@ -138,7 +138,7 @@ export class CircleConnector {
     {
       bankAccountId, currency,
     },
-    options,
+    options = {},
   ) => {
     const res = await this.makeRequest({
       endpoint: `/v1/businessAccount/banks/wires/${bankAccountId}/instructions`,
@@ -161,7 +161,7 @@ export class CircleConnector {
     {
       trackingRef, amount, currency, accountNumber, memo,
     },
-    options,
+    options = {},
   ) => {
     const res = await this.makeRequest({
       endpoint: '/v1/mocks/payments/wire',
@@ -255,7 +255,7 @@ export class CircleConnector {
    */
   createBusinessPayout = async (
     { bankAccountId, amount, currency, ref },
-    options,
+    options = {},
   ) => {
     const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/payouts',
@@ -300,7 +300,7 @@ export class CircleConnector {
    */
   addRecipientAddress = async (
     { address, chain, nickname, email, tag, firstName, lastName, businessName },
-    options,
+    options = {},
   ) => {
     const res = await this.makeRequest({
       endpoint: '/v1/addressBook/recipients',
@@ -334,7 +334,7 @@ export class CircleConnector {
    */
   deleteRecipient = async (
     { id },
-    options,
+    options = {},
   ) => {
     const res = await this.makeRequest({
       endpoint: `/v1/addressBook/recipients/${id}`,
@@ -367,7 +367,7 @@ export class CircleConnector {
    */
   createTransfer = async (
     { addressId, amount, currency, ref },
-    options,
+    options = {},
   ) => {
     const res = await this.makeRequest({
       endpoint: '/v1/businessAccount/transfers',
@@ -412,7 +412,7 @@ export class CircleConnector {
    */
   createPayout = async (
     { recipientId, purpose, amount, currency },
-    options,
+    options = {},
   ) => {
     const res = await this.makeRequest({
       endpoint: '/v1/payouts',
@@ -464,7 +464,7 @@ export class CircleConnector {
    */
   getPayinDetails = async (
     { id },
-    options,
+    options = {},
   ) => {
     const res = await this.makeRequest({
       endpoint: `/v1/paymentIntents/${id}`,
@@ -482,7 +482,7 @@ export class CircleConnector {
    */
   createPayin = async (
     { currency, settlementCurrency, chain },
-    options,
+    options = {},
   ) => {
     const res = await this.makeRequest({
       endpoint: '/v1/paymentIntents',
@@ -510,7 +510,7 @@ export class CircleConnector {
    */
   expirePayin = async (
     { id },
-    options,
+    options = {},
   ) => {
     const res = await this.makeRequest({
       endpoint: `/v1/paymentIntents/${id}/expire`,
