@@ -8,6 +8,6 @@ export const Clipboard = ({ text }) => {
   };
 
   return <div className={styles.Container} onClick={onCopy}>
-    <i className={'fa fa-copy'}></i>
+    <i className={'fa fa-copy'} title={'Copy'}></i>
   </div>;
 };

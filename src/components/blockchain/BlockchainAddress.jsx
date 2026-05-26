@@ -3,10 +3,18 @@ import { Clipboard } from '../clipboard/Clipboard.jsx';
 
 
 export const BlockchainAddress = ({ chain, address, enabled = true }) => {
+  const formatted = address?.match(/(.{4})/g);
+
   return <>
     <div className={styles.AddressBox}>
       <div className={styles.Chain}>{chain}</div>
-      <div className={styles.AddressValue}>{address}</div>
+      <div className={styles.AddressValue}>
+        {!Array.isArray(formatted) ? formatted
+          : formatted.map((ch, i) =>
+            <span key={ch}
+                  className={i === 0 || i === formatted.length -1? styles.Highlight : ''}>{ch}</span>,
+          )}
+      </div>
       {!enabled ? null
         : <Clipboard text={address} />}
     </div>
