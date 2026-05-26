@@ -3,6 +3,7 @@ import { CreatePayinForm, Payin } from '../../components/payin/Payin.jsx';
 import { ActionButton } from '../../components/button/ActionButton.jsx';
 import { Group } from '../../components/group-container/Container.jsx';
 import { Dialog } from '../../components/popover/Dialog.jsx';
+import styles from './ReceiveFlow.module.css';
 
 export const ReceiveFlow = ({ circleConnector }) => {
   const [payins, setPayins] = useState([]);
@@ -40,6 +41,10 @@ export const ReceiveFlow = ({ circleConnector }) => {
     await getPayins({ cache: 'skip' });
   };
 
+  const addPayinButton = <ActionButton label={'Add Bank Details'}
+                                       icon={'plus'}
+                                       onClick={toggleCreatePayinForm} />;
+
   return showCreatePayinForm
     ? <Dialog onClose={toggleCreatePayinForm}
               title={'Create payment intent'}>
@@ -50,18 +55,21 @@ export const ReceiveFlow = ({ circleConnector }) => {
              collapsed={false}
              orientation={'carousel'}
              controls={<>
-               <ActionButton text={'Add Bank Details'}
-                             icon={'plus'}
-                             onClick={toggleCreatePayinForm} />
+               {addPayinButton}
                <ActionButton label={'Refresh feed'}
                              icon={'refresh'}
                              onClick={() => refreshFeed({ cache: 'skip' })} />
              </>}>
-        {payins.map((p, i) =>
-          <Payin key={`payin-${i}`}
-                 circleConnector={circleConnector}
-                 onDelete={deletePayin}
-                 {...p} />)}
+        {!payins.length
+          ? <div className={styles.NoPayinNote}>
+            <span>Add a payment intent</span>
+            {addPayinButton}
+          </div>
+          : payins.map((p, i) =>
+            <Payin key={`payin-${i}`}
+                   circleConnector={circleConnector}
+                   onDelete={deletePayin}
+                   {...p} />)}
       </Group>
     </>;
 };

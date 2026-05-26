@@ -6,6 +6,7 @@ import { BlockchainAddress } from '../blockchain/BlockchainAddress.jsx';
 // import { ActionButton } from '../button/ActionButton.jsx';
 // import { CurrencyAmount } from '../amount/CurrencyAmount.jsx';
 import { classes } from '../../util/utils.js';
+import { Input } from '../input/Input.jsx';
 
 export const Payin = ({ circleConnector, onDelete, ...t }) => {
   const [details, setDetails] = useState(t);
@@ -51,7 +52,7 @@ export const Payin = ({ circleConnector, onDelete, ...t }) => {
   </>;
 };
 
-export const CreatePayinForm = ({ submitForm }) => {
+export const CreatePayinForm = ({ excludeChains, submitForm }) => {
   const onFormSubmit = async (e) => {
     e.preventDefault();
 
@@ -65,9 +66,15 @@ export const CreatePayinForm = ({ submitForm }) => {
 
   return <>
     <form onSubmit={onFormSubmit}>
-      <Dropdown id={'currency'} values={['USD', 'EUR']} />
-      <Dropdown id={'settlementCurrency'} values={['USD', 'EUR']} />
-      <ChainSelect id={'chain'} />
+      <Input id={'settlementCurrency'} label={'Settlement currency'}>
+        <Dropdown id={'settlementCurrency'} values={['USD', 'EUR']} />
+      </Input>
+      <Input id={'currency'} label={'Currency'}>
+        <Dropdown id={'currency'} values={['USD', 'EUR']} />
+      </Input>
+      <Input id={'chain'} label={'Chain'}>
+        <ChainSelect excludeChains={excludeChains} id={'chain'} />
+      </Input>
       <input type={'submit'} value={'Submit'} />
     </form>
   </>;
