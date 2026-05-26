@@ -12,6 +12,10 @@
     gap: 0.5rem;
 }
 
+.Row.InputWithSelect input {
+    min-width: 70%;
+}
+
 .DatumLabel {
     font-weight: 600;
 }

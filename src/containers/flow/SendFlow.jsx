@@ -100,10 +100,31 @@ export const SendFlow = ({ circleConnector, ledgerService }) => {
     await getPayouts();
   };
 
+  const shortenBlockchainAddress = (address) => {
+    return `${address.slice(0, 6)}...${address.slice(-4)}`;
+  };
+
+  const createRecipient = async ({ chain, address }) => {
+    const newRecipient = await circleConnector.addRecipientAddress(
+      {
+        address,
+        chain,
+        nickname: `${chain}: ${shortenBlockchainAddress(address)}`,
+        tag: `${chain}-${address}`,
+      },
+    );
+
+    await getRecipients();
+
+    return newRecipient;
+  };
+
   return showNewPayoutForm
     ? <Dialog onClose={toggleCreatePayoutForm}
               title={'Create payout'}>
-      <CreatePayoutForm recipients={recipients} submitForm={createPayout} />
+      <CreatePayoutForm recipients={recipients}
+                        submitForm={createPayout}
+                        onRecipientCreate={createRecipient} />
     </Dialog>
     : <>
       <div className={styles.Container}>
