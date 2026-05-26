@@ -6,7 +6,7 @@ import { CreatePayoutForm, Payout } from '../../components/payout/Payout.jsx';
 import { Dialog } from '../../components/popover/Dialog.jsx';
 import { indexBy } from '../../util/utils.js';
 
-export const SendFlow = ({ circleConnector, ledgerService }) => {
+export const SendFlow = ({ circleConnector, ledgerService, userId }) => {
   const [recipients, setRecipients] = useState([]);
   const [showNewPayoutForm, setShowNewPayoutForm] = useState(false);
   const [payouts, setPayouts] = useState([]);
@@ -30,6 +30,10 @@ export const SendFlow = ({ circleConnector, ledgerService }) => {
       target: {
         chain,
         address,
+      },
+      source: {
+        type:'customer',
+        id: userId
       },
       createdAt: new Date().toISOString(),
       amount: amount,

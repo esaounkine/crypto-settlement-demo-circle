@@ -83,7 +83,11 @@ export const WithTenant = ({ children }) => {
         selectedRole={selectedRole}
         onTenantRoleSelect={selectTenantRole}
       />
-      {children({ tenantId: selectedTenant.id, roleId: selectedRole.id })}
+      {children({
+        tenantId: selectedTenant.id,
+        roleId: selectedRole.id,
+        userId: `${selectedTenant.id}-${selectedRole.id}-user`,
+      })}
     </div>
   </>;
 };

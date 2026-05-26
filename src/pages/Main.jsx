@@ -7,7 +7,7 @@ import { ReceiveFlow } from '../containers/flow/ReceiveFlow.jsx';
 import { SendFlow } from '../containers/flow/SendFlow.jsx';
 import { LedgerService } from '../services/LedgerService.js';
 
-export const Main = ({ sectionId, tenantId, roleId }) => {
+export const Main = ({ sectionId, tenantId, userId, roleId }) => {
   const settingsStorageManager = new SettingsStorageManager(tenantId);
   const ledgerService = new LedgerService();
 
@@ -39,7 +39,8 @@ export const Main = ({ sectionId, tenantId, roleId }) => {
       case 'send':
         return <SendFlow
           circleConnector={circleConnector}
-          ledgerService={ledgerService} />;
+          ledgerService={ledgerService}
+          userId={userId} />;
       default:
         return null;
     }

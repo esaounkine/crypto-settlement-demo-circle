@@ -9,11 +9,15 @@ import 'font-awesome/css/font-awesome.min.css';
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <WithTenant>
-      {({ tenantId, roleId }) =>
+      {({ tenantId, roleId, userId }) =>
         <WithNavigation currentRoleId={roleId}>
           {({ sectionId }) => <>
             <Toaster position="bottom-center" />
-            <Main key={tenantId} sectionId={sectionId} tenantId={tenantId} roleId={roleId} />
+            <Main key={tenantId}
+                  sectionId={sectionId}
+                  tenantId={tenantId}
+                  roleId={roleId}
+                  userId={userId} />
           </>}
         </WithNavigation>}
     </WithTenant>
