@@ -28,7 +28,9 @@ export const Payin = ({ circleConnector, onDelete, ...t }) => {
     <div className={classes(styles.Item, t.isExpired ? styles.Inactive : null)}>
       <div className={styles.Col}>
         <div className={styles.Row}>
-          <BlockchainAddress {...details.paymentMethods[0]} enabled={!t.isExpired} />
+          <BlockchainAddress {...details.paymentMethods[0]}
+                             enabled={!t.isExpired}
+                             showQrCode={true} />
         </div>
         {/*<div className={styles.Row}>*/}
         {/*  <span>Paid:</span>*/}
