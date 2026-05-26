@@ -71,15 +71,18 @@ export const Payout = ({ recipients, ...t }) => {
         <span className={styles.DatumLabel}>Amount sent:</span>
         {amountSent}
       </div>
-      {!t.fees ? null
+      {!t.fees && !t.networkFees ? null
         : <div className={styles.Row}>
-          <span className={styles.DatumLabel}>Fees:</span>
-          {t.fees.amount} {t.fees.currency}
-        </div>}
-      {!t.networkFees ? null
-        : <div className={styles.Row}>
-          <span className={styles.DatumLabel}>Network fees:</span>
-          {t.networkFees.amount} {t.networkFees.currency}
+          {!t.fees ? null
+            : <div className={styles.Row}>
+              <span className={styles.DatumLabel}>Fees:</span>
+              {t.fees.amount} {t.fees.currency}
+            </div>}
+          {!t.networkFees ? null
+            : <div className={styles.Row}>
+              <span className={styles.DatumLabel}>Network fees:</span>
+              {t.networkFees.amount} {t.networkFees.currency}
+            </div>}
         </div>}
       {!t.transactionHash ? null
         : <div className={styles.Row}>
