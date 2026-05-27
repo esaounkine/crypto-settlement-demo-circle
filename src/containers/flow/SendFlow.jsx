@@ -2,10 +2,12 @@ import styles from './SendFlow.module.css';
 import { useEffect, useState } from 'react';
 import { ActionButton } from '../../components/button/ActionButton.jsx';
 import { Group } from '../../components/group-container/Container.jsx';
-import { CreatePayoutForm, Payout } from '../../components/payout/Payout.jsx';
+import { CreatePayoutForm } from '../../components/payout/Payout.jsx';
 import { Dialog } from '../../components/popover/Dialog.jsx';
 import { indexBy } from '../../util/utils.js';
 import { Tx } from '../../components/tx/Tx.jsx';
+import { v4 as uuidv4 } from 'uuid';
+
 
 export const SendFlow = ({ circleConnector, ledgerService, userId }) => {
   const [recipients, setRecipients] = useState([]);
@@ -22,14 +24,13 @@ export const SendFlow = ({ circleConnector, ledgerService, userId }) => {
   useEffect(() => {
     if (recipients.length && payouts.length) {
       reconcilePayoutsWithLedger(payouts, recipients);
+      getTransactionsFromLedger(payouts, recipients);
     }
   }, [recipients, payouts]);
 
-  const recordTransactionInLedger = (formData) => {
-    const { recipientId, amount, currency } = formData;
-    const { chain, address } = recipients.find(r => r.id === recipientId);
-
+  const recordTransactionInLedger = ({ amount, currency, chain, address }) => {
     const payload = {
+      id: uuidv4(),
       target: {
         chain,
         address,
@@ -49,9 +50,11 @@ export const SendFlow = ({ circleConnector, ledgerService, userId }) => {
     console.info('Recorded transaction in ledger', payload);
   };
 
-  const getTransactionsFromLedger = async () => {
-    const payouts = await getPayouts();
-    const recipients = await getRecipients();
+  const getTransactionsFromLedger = async (payouts, recipients) => {
+    if (!payouts || !recipients) {
+      payouts = await circleConnector.getPayouts({ cache: 'skip' });
+      recipients = await circleConnector.getRecipientAddresses({ cache: 'skip' });
+    }
 
     const records = ledgerService.getAll();
 
@@ -61,8 +64,12 @@ export const SendFlow = ({ circleConnector, ledgerService, userId }) => {
           ? 'out'
           : 'in';
 
-        const payout = r.payoutId ? payouts.find(p => p.id === r.payoutId) : null;
-        const counterpart = payout ? recipients.find(r => r.id === payout.destination.id) : null;
+        const payout = r.payoutId
+          ? payouts.find(p => p.id === r.payoutId)
+          : null;
+        const counterpart = payout
+          ? recipients.find(r => r.id === payout.destination.id)
+          : null;
 
         return {
           ...r,
@@ -177,12 +184,15 @@ export const SendFlow = ({ circleConnector, ledgerService, userId }) => {
                                onClick={toggleCreatePayoutForm} />
                  <ActionButton label={'Refresh'}
                                icon={'refresh'}
-                               onClick={() => getPayouts({ cache: 'skip' })} />
+                               onClick={() => {
+                                 getTransactionsFromLedger();
+                                 getPayouts({ cache: 'skip' });
+                               }} />
                </>}>
-
-
-          {txs.map((tx, i) =>
-            <Tx key={`tx-${i}`} {...tx} />)}
+          {txs
+            .toSorted((a, b) => a.createdAt > b.createdAt ? -1 : 1)
+            .map((tx, i) =>
+              <Tx key={`tx-${i}`} {...tx} />)}
         </Group>
       </div>
     </>;

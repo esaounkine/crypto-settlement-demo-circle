@@ -157,14 +157,27 @@ export const CreatePayoutForm = ({ recipients, submitForm, onRecipientCreate }) 
   const onFormSubmit = async (e) => {
     e.preventDefault();
 
-    const chain = document.getElementById('chain').value;
-    const address = document.getElementById('address').value;
+    let recipientId = document.getElementById('recipientId')?.value;
+    let chain = document.getElementById('chain')?.value;
+    let address = document.getElementById('address')?.value;
 
-    const recipientId = await getRecipientId({ chain, address });
+    if (!recipientId?.length) {
+      console.warn('recipientId not provided, will attempt to create one');
 
-    if (!recipientId) {
-      alert('Failed to get or create recipient');
-      return;
+      recipientId = await getRecipientId({ chain, address });
+
+      if (!recipientId) {
+        alert('Failed to get or create recipient');
+        return;
+      }
+    }
+
+    if (!chain || !address) {
+      console.warn('chain and address not provided, will attempt to retrieve from recipients');
+
+      const recipient = recipients.find(r => r.id === recipientId);
+      chain = recipient.chain;
+      address = recipient.address;
     }
 
     const formData = Object.fromEntries(['amount', 'currency', 'purpose']
@@ -172,20 +185,42 @@ export const CreatePayoutForm = ({ recipients, submitForm, onRecipientCreate }) 
 
     console.log('Payout form data', formData, recipientId);
 
-    submitForm({ ...formData, recipientId });
+    submitForm({
+      ...formData,
+      recipientId,
+      chain, address,
+    });
   };
 
   return <>
     <form onSubmit={onFormSubmit}>
-      <Input id={'chainAddress'} label={'recipient address'}>
-        <div className={classes(styles.Row, styles.InputWithSelect)}>
-          <input id={'address'} type={'text'} />
-          <ChainSelect id={'chain'} />
-        </div>
-      </Input>
+      <div className={styles.EitherOrGroup}>
+        <Input id={'recipientId'} label={'Address book'}>
+          <Dropdown id={'recipientId'}
+                    values={[{ value: '', label: '-- None --' }, ...recipients.map((r) => {
+                      const label = [
+                        r.metadata?.nickname,
+                        r.metadata?.email,
+                        // r.address,
+                        // r.chain,
+                      ].filter(Boolean).join(' • ');
+                      return {
+                        value: r.id,
+                        label: label,
+                      };
+                    })]} />
+        </Input>
+        <div className={styles.DividerOr}>or</div>
+        <Input id={'chainAddress'} label={'new recipient'}>
+          <div className={classes(styles.Row, styles.InputWithSelect)}>
+            <input id={'address'} type={'text'} />
+            <ChainSelect id={'chain'} />
+          </div>
+        </Input>
+      </div>
       <Input id={'currencyAmount'} label={'amount'}>
         <div className={classes(styles.Row, styles.InputWithSelect)}>
-          <input type={'number'} id={'amount'} />
+          <input type={'number'} id={'amount'} step={0.01} />
           <Dropdown id={'currency'} values={['USD']} />
         </div>
       </Input>

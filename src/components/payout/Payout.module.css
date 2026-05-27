@@ -12,6 +12,19 @@
     gap: 0.5rem;
 }
 
+.EitherOrGroup {
+    display: flex;
+    flex-direction: column;
+    border: 1px dashed darkgray;
+    padding: 5pt;
+}
+
+.EitherOrGroup .DividerOr {
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
 .Row.InputWithSelect input {
     min-width: 70%;
 }

@@ -37,11 +37,11 @@ export const Tx = (tx) => {
   });
 
   return <>
-    <div className={classes(styles.Container, tx.direction === 'in' ? styles.In : styles.Out)}>
+    <div className={classes(styles.Container)}>
       <div className={styles.Row}>
         <div className={styles.Col}>
           <div className={styles.Row}>
-            {statusPict(tx.status)}
+            {statusPict(payout?.status ?? 'waiting')}
             {directionPict(tx.direction)}
             <DateTime value={tx.createdAt} />
             {!payout?.updateDate ? null
@@ -81,10 +81,10 @@ export const Tx = (tx) => {
               <span className={styles.DatumLabel}>Tx hash:</span>
               {tx.transactionHash}
             </div>}
-          {!tx.errorCode ? null
+          {!payout?.errorCode ? null
             : <div className={styles.Row}>
               <span className={styles.DatumLabel}>Error code:</span>
-              {tx.errorCode}
+              {payout?.errorCode}
             </div>}
         </div>
         <div className={styles.Col}>

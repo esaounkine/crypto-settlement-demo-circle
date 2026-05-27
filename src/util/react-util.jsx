@@ -6,8 +6,10 @@ export const keywordToPictFn = (mapping) => (keyword) => {
 };
 
 export const statusPict = keywordToPictFn({
-  'complete': 'check',
   'completed': 'check',
+  'waiting': 'hourglass',
+  // Circle API statuses below
+  'complete': 'check',
   'active': 'check',
   'pending': 'clock-o',
   'failed': 'times',
