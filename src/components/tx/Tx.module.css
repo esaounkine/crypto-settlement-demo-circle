@@ -1,5 +1,17 @@
 .Container {
+    padding: 10pt;
+    border: 1pt solid black;
+    border-radius: 5pt;
+    margin: 5pt 0;
+    max-width: 450pt;
+    font-size: 0.9rem;
+}
 
+.Col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: center;
 }
 
 .Row {
@@ -8,6 +20,14 @@
     gap: 0.5rem;
 }
 
+.Container > .Row {
+    justify-content: space-between;
+}
+
 .DatumLabel {
     font-weight: 600;
+}
+
+.DatumValue {
+    word-wrap: anywhere;
 }

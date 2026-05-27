@@ -169,7 +169,7 @@ export const SendFlow = ({ circleConnector, ledgerService, userId }) => {
     </Dialog>
     : <>
       <div className={styles.Container}>
-        <Group title={'Payouts'}
+        <Group title={'Transactions'}
                collapsed={false}
                controls={<>
                  <ActionButton text={'Send payment'}

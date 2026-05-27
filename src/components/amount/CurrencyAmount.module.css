@@ -1,0 +1,27 @@
+:root {
+    --color-green: #28a745;
+    --color-red: #dc3545;
+}
+
+.Container {
+    display: flex;
+    flex-direction: row;
+    gap: 0.2rem;
+}
+
+.Highlight {
+    font-weight: 600;
+}
+
+.Highlight.Positive:before {
+    content: "+";
+}
+
+.Highlight.Positive {
+    color: var(--color-green);
+}
+
+
+.Highlight.Negative {
+    color: var(--color-red);
+}

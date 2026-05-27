@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import styles from './Navigation.module.css';
 import { Logo } from '../logo/Logo.jsx';
+import { capitalise } from '../../util/utils.js';
 
 const sections = [
   { id: 'settings', label: 'Settings', role: 'role-admin' },
   { id: 'address-book', label: 'Address Book', role: 'role-admin' },
-  { id: 'send', label: 'Send', role: 'role-cust' },
-  { id: 'receive', label: 'Receive', role: 'role-cust' },
+  { id: 'send', label: 'Transactions', role: 'role-cust' },
+  { id: 'receive', label: 'bank details', role: 'role-cust' },
 ];
 
 const sectionsForRoleId = (currentRoleId) => {
@@ -31,7 +32,7 @@ export const Navigation = ({ selectedSectionId, onSectionSelect, currentRoleId }
         {_sections.map(section =>
           <li key={`section-${section.id}`}>
             <a href={`#${section.id}`} className={selectedSectionId === section.id ? styles.Active : ''}
-               onClick={selectSection(section.id)}>{section.label}</a>
+               onClick={selectSection(section.id)}>{capitalise(section.label)}</a>
           </li>)}
       </ul>
     </nav>
