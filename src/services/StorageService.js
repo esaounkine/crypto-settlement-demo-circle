@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-class StorageService {
+export class StorageService {
   constructor(storageKey) {
     this.storageKey = storageKey;
   }
