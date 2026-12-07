@@ -539,6 +539,61 @@ export class CircleConnector {
 
     return res;
   };
+
+  /**
+   * https://developers.circle.com/api-reference/wallets/common/get-subscriptions
+   * @returns {Promise<*>}
+   */
+  getSubscriptions = async (options) => {
+    const res = await this.makeRequest({
+      endpoint: '/v2/notifications/subscriptions',
+      method: 'GET',
+    }, options);
+
+    console.log('Fetched subscriptions', res);
+
+    return res ?? [];
+  };
+
+  /**
+   * https://developers.circle.com/api-reference/webhook-endpoints#v2-notifications
+   * @returns {Promise<*>}
+   */
+  createSubscription = async (
+    { endpoint, notificationTypes },
+    options = {},
+  ) => {
+    const res = await this.makeRequest({
+      endpoint: '/v2/notifications/subscriptions',
+      method: 'POST',
+      body: {
+        endpoint: endpoint,
+        notificationTypes: notificationTypes,
+      },
+    }, options);
+
+    console.log('Created subscription', res);
+
+    return res;
+  };
+
+  /**
+   * https://developers.circle.com/api-reference/wallets/common/delete-subscription
+   * @returns {Promise<void>}
+   */
+  deleteSubscription = async (
+    { id },
+    options = {},
+  ) => {
+    const res = await this.makeRequest({
+      endpoint: `/v2/notifications/subscriptions/${id}`,
+      method: 'DELETE',
+    }, options);
+
+    console.log('Deleted subscription', res);
+
+    return res;
+  };
 }
 
 export class CachedCircleConnector extends CircleConnector {
@@ -560,6 +615,7 @@ export class CachedCircleConnector extends CircleConnector {
     '/v1/businessAccount/transfers': ['/v1/businessAccount/transfers', '/v1/businessAccount/balances'],
     '/v1/payouts': ['/v1/payouts', '/v1/businessAccount/balances'],
     '/v1/paymentIntents': ['/v1/paymentIntents'],
+    '/v2/notifications/subscriptions': ['/v2/notifications/subscriptions'],
 
   };
 
