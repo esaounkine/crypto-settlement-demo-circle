@@ -4,6 +4,13 @@
   "main": "index.js",
   "compatibility_date": "2026-05-12",
   "observability": {
-    "enabled": true
+    "enabled": true,
+    "logs": {
+      // GET /events polls would otherwise flood the logs it reads back.
+      "invocation_logs": false
+    }
+  },
+  "vars": {
+    "CLOUDFLARE_ACCOUNT_ID": "dba66a128ebb299fd29df7a2c8a8e1c0"
   }
 }
