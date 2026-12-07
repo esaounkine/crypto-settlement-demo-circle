@@ -1,0 +1,17 @@
+.Item {
+    margin: 0;
+    padding: 0.5rem;
+    border-top: 1pt solid darkgray;
+}
+
+.Summary {
+    display: flex;
+    flex-direction: row;
+    gap: 0.7rem;
+}
+
+.Payload {
+    max-height: 20rem;
+    overflow: auto;
+    font-size: 0.8em;
+}

@@ -6,6 +6,7 @@ import { AddressBook } from '../containers/address-book/AddressBook.jsx';
 import { ReceiveFlow } from '../containers/flow/ReceiveFlow.jsx';
 import { SendFlow } from '../containers/flow/SendFlow.jsx';
 import { LedgerService } from '../services/LedgerService.js';
+import { WebhookEvents } from '../containers/webhook-events/WebhookEvents.jsx';
 
 export const Main = ({ sectionId, tenantId, userId, roleId }) => {
   const settingsStorageManager = new SettingsStorageManager(tenantId);
@@ -48,5 +49,6 @@ export const Main = ({ sectionId, tenantId, userId, roleId }) => {
 
   return <>
     {getSectionComponent()}
+    <WebhookEvents circleConnector={circleConnector} />
   </>;
 };
