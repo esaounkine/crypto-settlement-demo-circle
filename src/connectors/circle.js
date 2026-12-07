@@ -407,6 +407,24 @@ export class CircleConnector {
   };
 
   /**
+   * https://developers.circle.com/api-reference/cpn/managed-payments/payouts/get-payout
+   * @returns {Promise<*>}
+   */
+  getPayout = async (
+    { payoutId },
+    options = {}
+  ) => {
+    const res = await this.makeRequest({
+      endpoint: `/v1/payouts/${payoutId}`,
+      method: 'GET',
+    }, options);
+
+    console.log('Fetched payout', res);
+
+    return res;
+  };
+
+  /**
    * https://developers.circle.com/api-reference/cpn/managed-payments/payouts/create-payout
    * @returns {Promise<*>}
    */

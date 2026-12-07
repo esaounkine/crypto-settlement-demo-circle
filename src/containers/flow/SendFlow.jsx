@@ -23,10 +23,14 @@ export const SendFlow = ({ circleConnector, ledgerService, userId }) => {
 
   useEffect(() => {
     if (recipients.length && payouts.length) {
-      reconcilePayoutsWithLedger(payouts, recipients);
-      getTransactionsFromLedger(payouts, recipients);
+      refreshTransactions();
     }
   }, [recipients, payouts]);
+
+  const refreshTransactions = async () => {
+    await reconcilePayoutsWithLedger(payouts, recipients);
+    getTransactionsFromLedger(payouts, recipients);
+  }
 
   const recordTransactionInLedger = ({ amount, currency, chain, address }) => {
     const payload = {
@@ -86,11 +90,11 @@ export const SendFlow = ({ circleConnector, ledgerService, userId }) => {
     return transactions;
   };
 
-  const reconcilePayoutsWithLedger = (_payouts, _recipients) => {
+  const reconcilePayoutsWithLedger = async (_payouts, _recipients) => {
     const pending = ledgerService.getAll().filter(t => t.status === 'pending');
     const recipientsById = indexBy(_recipients, 'id');
 
-    pending.forEach(p => {
+    for (const p of pending) {
       const match = _payouts
         .filter(_p => _p.createDate >= p.createdAt)
         .find(payout => {
@@ -108,14 +112,22 @@ export const SendFlow = ({ circleConnector, ledgerService, userId }) => {
         });
 
       if (match) {
-        ledgerService.update(p.id, { status: 'completed', payoutId: match.id });
+        const matchDetails = await circleConnector.getPayout({
+          payoutId: match.id
+        }, { cache: 'skip' });
+
+        ledgerService.update(p.id, {
+          status: matchDetails.status,
+          payoutId: match.id,
+          txHash: matchDetails.externalRef,
+        });
         console.info('Reconciled payout with ledger transaction', {
-          payout: match, transaction: p,
+          payout: matchDetails, transaction: p,
         });
       } else {
         console.warn('No matching payout found for ledger transaction', p);
       }
-    });
+    }
   };
 
   const getPayouts = async (options = {}) => {

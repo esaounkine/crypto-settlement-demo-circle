@@ -76,10 +76,10 @@ export const Tx = (tx) => {
                   <CurrencyAmount {...payout.networkFees} />
                 </div>}
             </div>}
-          {!tx.transactionHash ? null
+          {!(tx.txHash ?? tx.transactionHash) ? null
             : <div className={styles.Row}>
               <span className={styles.DatumLabel}>Tx hash:</span>
-              {tx.transactionHash}
+              {tx.txHash ?? tx.transactionHash}
             </div>}
           {!payout?.errorCode ? null
             : <div className={styles.Row}>
