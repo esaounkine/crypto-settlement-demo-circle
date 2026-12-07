@@ -8,8 +8,8 @@ import { Subscription, SubscriptionForm } from '../../components/subscription/Su
 import styles from './Settings.module.css';
 import { Liquidity } from '../liquidity/Liquidity.jsx';
 
-// Payment intent creation, payins into intents, and payouts: the flows this demo tracks.
-const NOTIFICATION_TYPES = ['mint.paymentIntents', 'mint.payments', 'mint.payout'];
+// Payment intent creation, payins into intents, payouts, and recipient review: the flows this demo tracks.
+const NOTIFICATION_TYPES = ['mint.paymentIntents', 'mint.payments', 'mint.payout', 'mint.addressBookRecipients'];
 
 export const Settings = ({ settings, updateSettings, circleConnector }) => {
   const [subscriptions, setSubscriptions] = useState([]);
