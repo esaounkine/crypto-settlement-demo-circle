@@ -151,7 +151,7 @@ export const CreatePayoutForm = ({ recipients, submitForm, onRecipientCreate }) 
 
     console.log('Created new recipient', newRecipient);
 
-    return newRecipient.id;
+    return newRecipient?.id;
   };
 
   const onFormSubmit = async (e) => {
