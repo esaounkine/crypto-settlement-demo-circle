@@ -12,6 +12,7 @@ export const Payin = ({ circleConnector, onDelete, ...t }) => {
   const [details, setDetails] = useState(t);
 
   useEffect(() => {
+    console.log('Paying details', details);
     if (!details.paymentMethods?.[0]?.address) {
       console.log('Payin address is missing - getting details for payin', t.id);
 
