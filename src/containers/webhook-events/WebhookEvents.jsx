@@ -3,15 +3,18 @@ import { Group } from '../../components/group-container/Container.jsx';
 import { ActionButton } from '../../components/button/ActionButton.jsx';
 import { WebhookEvent } from '../../components/webhook-event/WebhookEvent.jsx';
 import { getWebhookEvents } from '../../connectors/webhook-logger.js';
+import { ViewStateStorageManager } from '../../services/StorageService.js';
 
 const POLL_INTERVAL_MS = 5_000;
 
+const viewStateStorageManager = new ViewStateStorageManager('webhook-events');
+
 export const WebhookEvents = ({ circleConnector }) => {
   const [events, setEvents] = useState([]);
-  const [polling, setPolling] = useState(false);
+  const [viewState, updateViewState] = viewStateStorageManager.useState();
 
   useEffect(() => {
-    if (!polling) {
+    if (!viewState.polling) {
       return;
     }
 
@@ -19,7 +22,7 @@ export const WebhookEvents = ({ circleConnector }) => {
     const interval = setInterval(getEvents, POLL_INTERVAL_MS);
 
     return () => clearInterval(interval);
-  }, [polling]);
+  }, [viewState.polling]);
 
   // Looked up on every poll, so a subscription changed in the settings applies without a reload.
   const getEvents = async () => {
@@ -31,11 +34,12 @@ export const WebhookEvents = ({ circleConnector }) => {
 
   return <>
     <Group title={'Webhook events'}
-           collapsed={false}
-           controls={<ActionButton label={polling ? 'Stop polling' : 'Start polling'}
-                                   icon={polling ? 'stop' : 'play'}
-                                   primary={polling}
-                                   onClick={() => setPolling(!polling)} />}>
+           collapsed={viewState.collapsed}
+           onToggle={collapsed => updateViewState({ collapsed })}
+           controls={<ActionButton label={viewState.polling ? 'Stop polling' : 'Start polling'}
+                                   icon={viewState.polling ? 'stop' : 'play'}
+                                   primary={viewState.polling}
+                                   onClick={() => updateViewState({ polling: !viewState.polling })} />}>
       {events.map(e =>
         <WebhookEvent key={`${e.body.notificationId}-${e.receivedAt}`} {...e} />)}
     </Group>

@@ -79,3 +79,9 @@ export class LedgerStorageManager extends StorageService {
     super(`crypto-demo-ledger-v1.0`);
   }
 }
+
+export class ViewStateStorageManager extends StorageService {
+  constructor(viewId) {
+    super(`crypto-demo-${viewId}-view-v1.0`);
+  }
+}

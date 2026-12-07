@@ -22,6 +22,7 @@ export const Group = (
     condensedView = null,
     collapsed = false,
     expandable = true,
+    onToggle,
   },
 ) => {
   const [isCollapsed, setCollapsed] = useState(collapsed);
@@ -29,6 +30,7 @@ export const Group = (
   const toggleState = () => {
     if (expandable) {
       setCollapsed(!isCollapsed);
+      onToggle?.(!isCollapsed);
     }
   };
 

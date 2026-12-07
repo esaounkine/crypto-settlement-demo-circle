@@ -7,9 +7,12 @@ import { Dialog } from '../../components/popover/Dialog.jsx';
 import { indexBy } from '../../util/utils.js';
 import { Tx } from '../../components/tx/Tx.jsx';
 import { v4 as uuidv4 } from 'uuid';
+import { ViewStateStorageManager } from '../../services/StorageService.js';
 
+const viewStateStorageManager = new ViewStateStorageManager('send-flow');
 
 export const SendFlow = ({ circleConnector, ledgerService, userId }) => {
+  const [viewState, updateViewState] = viewStateStorageManager.useState();
   const [recipients, setRecipients] = useState([]);
   const [showNewPayoutForm, setShowNewPayoutForm] = useState(false);
   const [payouts, setPayouts] = useState([]);
@@ -189,7 +192,8 @@ export const SendFlow = ({ circleConnector, ledgerService, userId }) => {
     : <>
       <div className={styles.Container}>
         <Group title={'Transactions'}
-               collapsed={false}
+               collapsed={viewState.collapsed}
+               onToggle={collapsed => updateViewState({ collapsed })}
                controls={<>
                  <ActionButton text={'Send payment'}
                                icon={'upload'}
