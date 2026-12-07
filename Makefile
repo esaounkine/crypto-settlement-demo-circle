@@ -1,0 +1,10 @@
+WEBHOOK_LOGGER_CONFIG := webhook-logger/wrangler.jsonc
+
+.PHONY: deploy-webhook-logger tail-webhook-logger
+
+deploy-webhook-logger:
+	npx wrangler deploy -c $(WEBHOOK_LOGGER_CONFIG)
+
+# The pretty format cuts nested objects to [Object]; JSON keeps the whole payload.
+tail-webhook-logger:
+	npx wrangler tail -c $(WEBHOOK_LOGGER_CONFIG) --format json

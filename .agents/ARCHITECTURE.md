@@ -65,6 +65,7 @@ Presentational components, each in their own folder with co-located CSS Module:
 ## Key Technical Decisions
 
 - **No backend** — All API calls go directly from the browser to Circle's sandbox API (CORS-friendly in sandbox)
+- **Webhook logger** — Circle notifications go to a separate Cloudflare Worker (`webhook-logger/`, deployed with `make deploy-webhook-logger`) that only logs them; the app does not consume them yet
 - **No heavy routing** — There might be isolated pages; their states are communicated via the local storage
 - **No global state** — Each container manages its own state independently
 - **CSS Modules** — Scoped styles prevent class name collisions; Pico CSS provides the design baseline; global overrides can be injected via `public/css/overrides.css`
